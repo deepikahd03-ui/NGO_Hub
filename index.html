@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGO Hub — Role-Based NGO Management Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a2540; --navy-2:#12365e; --navy-3:#1b4a7a;
+  --teal:#14b8a6; --teal-2:#0d9488; --teal-soft:#e6fbf7;
+  --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f4f6fb; --card:#ffffff;
+  --good:#16a34a; --warn:#d97706; --bad:#dc2626;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --font:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  --font-display:'Poppins','Inter',system-ui,sans-serif;
+  --sidebar-w:248px;
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--navy);margin:0 0 .4em;line-height:1.2}
+a{color:var(--teal-2);text-decoration:none} img{max-width:100%;height:auto} button{font-family:inherit}
+.hidden{display:none!important}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:14px;padding:10px 18px;border-radius:10px;transition:.15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)} .btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--teal);color:#fff} .btn-primary:hover{background:var(--teal-2)}
+.btn-navy{background:var(--navy);color:#fff} .btn-navy:hover{background:var(--navy-2)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)} .btn-ghost:hover{background:#f8fafc}
+.btn-amber{background:var(--warn);color:#fff} .btn-amber:hover{background:#b45309}
+.btn-danger{background:#fff;color:var(--bad);border-color:#fecaca} .btn-danger:hover{background:#fef2f2}
+.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:8px} .btn-block{width:100%}
+.input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink);outline:none;transition:.15s}
+.input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.field{margin-bottom:14px} .field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px} .form-grid .full{grid-column:1/3}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.card-title{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.card-title h3{font-size:15px;margin:0} .card-body{padding:20px}
+.grid{display:grid;gap:18px} .grid-2{grid-template-columns:1fr 1fr} .grid-3{grid-template-columns:repeat(3,1fr)}
+.row-gap{display:flex;flex-direction:column;gap:18px}
+/* stat cards */
+.stat-grid{grid-template-columns:repeat(4,1fr)}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.sc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.sc-ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.sc-teal{background:var(--teal)} .sc-navy{background:var(--navy)} .sc-green{background:var(--good)} .sc-amber{background:var(--warn)}
+.sc-label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.sc-val{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy);margin:2px 0}
+.sc-trend{font-size:12px;color:var(--muted)}
+/* tags */
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.tag-green{background:#dcfce7;color:#16a34a} .tag-amber{background:#fef3c7;color:#b45309}
+.tag-navy{background:#e0e7ff;color:#3730a3} .tag-teal{background:var(--teal-soft);color:var(--teal-2)}
+.tag-red{background:#fee2e2;color:#dc2626}
+/* tables */
+.table-wrap{overflow-x:auto} .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{background:#f8fafc;text-align:left;padding:11px 14px;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:hover{background:#fafbfc} .tbl .empty{padding:24px;text-align:center;color:var(--muted)}
+/* layout: sidebar + main */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:var(--sidebar-w);background:var(--navy);color:#cdd8e8;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:60;transition:transform .25s}
+.sidebar .sbrand{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--font-display);font-weight:800;font-size:18px;color:#fff}
+.sidebar .sbrand .logo{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.sidebar .sbrand .teal-dot{color:var(--teal)}
+.sidebar nav{flex:1;padding:12px;overflow-y:auto}
+.sidebar nav .nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#cdd8e8;cursor:pointer;font-size:14px;font-weight:500;margin-bottom:2px;transition:.15s}
+.sidebar nav .nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.sidebar nav .nav-item.active{background:var(--teal);color:#fff}
+.sidebar nav .nav-item svg{width:18px;height:18px;flex-shrink:0}
+.sidebar .sfoot{padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+.sidebar .sfoot .user-chip{display:flex;align-items:center;gap:10px;padding:8px;color:#fff;font-size:13px}
+.sidebar .sfoot .avatar{width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.main{flex:1;margin-left:var(--sidebar-w);min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:14px}
+.topbar .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:9px;padding:7px 9px;cursor:pointer}
+.topbar h1{font-size:19px;margin:0;flex:1}
+.content{padding:24px;max-width:1400px;width:100%;margin:0 auto}
+/* auth / landing */
+.landing{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);display:flex;flex-direction:column}
+.landing .ltop{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;color:#fff}
+.landing .ltop .brand{font-family:var(--font-display);font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+.landing .ltop .brand .logo{width:36px;height:36px;border-radius:9px;background:var(--teal);display:grid;place-items:center}
+.landing .hero{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:0 40px 60px;max-width:1200px;margin:0 auto;width:100%}
+.landing .hero-text{color:#fff}
+.landing .hero-text h1{color:#fff;font-size:42px;line-height:1.1;margin-bottom:16px}
+.landing .hero-text p{font-size:17px;color:#cdd8e8;margin-bottom:24px}
+.landing .hero-text .feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.landing .hero-text .feat .f{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:14px}
+.landing .hero-text .feat .f b{color:var(--teal)}
+/* auth modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,37,64,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-head{background:linear-gradient(135deg,var(--navy),var(--navy-3));color:#fff;padding:24px 26px;border-radius:16px 16px 0 0}
+.modal-head h2{color:#fff;margin:0;font-size:20px} .modal-head p{color:#cbd5e1;font-size:13px;margin:6px 0 0}
+.modal-body{padding:24px 26px} .modal-foot{padding:14px 26px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+.tabs{display:flex;gap:4px;background:#f1f5f9;border-radius:10px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;padding:9px;border:none;background:none;border-radius:7px;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}
+.tabs button.active{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.role-pick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.role-pick .rp{border:2px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:.15s}
+.role-pick .rp:hover{border-color:var(--teal)} .role-pick .rp.active{border-color:var(--teal);background:var(--teal-soft)}
+.role-pick .rp .ic{font-size:22px;margin-bottom:4px} .role-pick .rp .lb{font-size:12px;font-weight:600;color:var(--navy)}
+.alert{padding:11px 14px;border-radius:9px;font-size:13px;margin-bottom:14px}
+.alert-err{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+.alert-ok{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0}
+.alert-info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.help{font-size:12px;color:var(--muted)} .help b{color:var(--navy)}
+/* misc */
+.empty{text-align:center;color:var(--muted);padding:30px;font-size:13px}
+.subtabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:0}
+.subtabs button{flex:1;padding:9px;border:none;background:none;border-radius:7px;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}
+.subtabs button.active{background:var(--navy);color:#fff}
+.filter-bar{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:18px}
+.fb-field{display:flex;flex-direction:column;gap:4px;min-width:160px} .fb-field label{font-size:11px;color:var(--muted);font-weight:600}
+.fb-field.fb-search{position:relative;flex:1;min-width:200px}
+.fb-field.fb-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.fb-field.fb-search input{padding-left:36px}
+.fb-clear{align-self:flex-end}
+.icon-btn{background:#fff;border:1px solid var(--line);border-radius:8px;width:30px;height:30px;display:inline-grid;place-items:center;cursor:pointer;color:var(--navy)}
+.icon-btn:hover{background:#f8fafc} .icon-btn svg{width:15px;height:15px}
+.icon-btn.del{color:var(--bad)} .icon-btn.del:hover{background:#fef2f2}
+.row-actions{display:flex;gap:6px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:13px 20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:200;font-size:14px;font-weight:500;transform:translateY(100px);opacity:0;transition:.3s}
+.toast.show{transform:translateY(0);opacity:1} .toast.ok{background:var(--good)} .toast.err{background:var(--bad)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px} .legend .li{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.legend .sw{width:11px;height:11px;border-radius:3px}
+.kpi-row{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.opportunity-card{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:#fff}
+.opportunity-card.matched{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.opportunity-card h4{margin:0 0 6px;font-size:15px} .opp-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:8px 0}
+.opp-meta span{display:inline-flex;align-items:center;gap:4px}
+@media (max-width:900px){
+  .stat-grid{grid-template-columns:1fr 1fr} .grid-2,.grid-3{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr} .form-grid .full{grid-column:1}
+  .landing .hero{grid-template-columns:1fr;padding:20px} .landing .hero-text h1{font-size:30px}
+  .landing .hero-text .feat{grid-template-columns:1fr}
+  .sidebar{transform:translateX(-100%)} .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0} .topbar .menu-btn{display:block}
+  .role-pick{grid-template-columns:1fr}
+}
+@media (max-width:560px){ .stat-grid{grid-template-columns:1fr} .content{padding:16px} .landing .ltop{padding:16px 20px} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<!-- auth modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="authTitle">Welcome to NGO Hub</h2>
+      <p id="authSub">Sign in to your account</p>
+    </div>
+    <div class="modal-body">
+      <div class="tabs">
+        <button id="tabLogin" onclick="switchAuth('login')">Login</button>
+        <button id="tabSignup" onclick="switchAuth('signup')">Sign Up</button>
+      </div>
+      <div id="alertBox"></div>
+      <!-- LOGIN -->
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <div class="role-pick" id="loginRolePick">
+          <div class="rp" data-role="volunteer" onclick="pickLoginRole('volunteer')"><div class="ic">🤝</div><div class="lb">Volunteer</div></div>
+          <div class="rp" data-role="donor" onclick="pickLoginRole('donor')"><div class="ic">💝</div><div class="lb">Donor</div></div>
+          <div class="rp" data-role="ngo_controller" onclick="pickLoginRole('ngo_controller')"><div class="ic">🏢</div><div class="lb">NGO Controller</div></div>
+        </div>
+        <div class="field"><label>Email</label><input class="input" type="email" id="loginEmail" required placeholder="you@email.com"></div>
+        <div class="field"><label>Password</label><input class="input" type="password" id="loginPass" required placeholder="••••••••"></div>
+        <input type="hidden" id="loginRole" value="">
+        <button class="btn btn-primary btn-block" type="submit">Login</button>
+        <p class="help" style="text-align:center;margin-top:12px">Super Admin? <a onclick="switchAuth('superadmin')">Login here</a></p>
+        <p class="help" style="text-align:center;margin-top:6px">NGO not registered? <a onclick="switchAuth('ngo_request')">Request registration</a></p>
+      </form>
+      <!-- SIGNUP -->
+      <form id="signupForm" class="hidden" onsubmit="doSignup(event)">
+        <div class="role-pick" id="signupRolePick">
+          <div class="rp" data-role="volunteer" onclick="pickSignupRole('volunteer')"><div class="ic">🤝</div><div class="lb">Volunteer</div></div>
+          <div class="rp" data-role="donor" onclick="pickSignupRole('donor')"><div class="ic">💝</div><div class="lb">Donor</div></div>
+        </div>
+        <input type="hidden" id="signupRole" value="">
+        <div id="signupFields"></div>
+        <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+      </form>
+      <!-- SUPER ADMIN LOGIN -->
+      <form id="saForm" class="hidden" onsubmit="doSALogin(event)">
+        <div class="alert alert-info">Super Admin access is restricted. Credentials are configured by the platform operator.</div>
+        <div class="field"><label>Email</label><input class="input" type="email" id="saEmail" required></div>
+        <div class="field"><label>Password</label><input class="input" type="password" id="saPass" required></div>
+        <button class="btn btn-navy btn-block" type="submit">Login as Super Admin</button>
+      </form>
+      <!-- NGO REGISTRATION REQUEST -->
+      <form id="ngoReqForm" class="hidden" onsubmit="doNgoRequest(event)">
+        <div class="alert alert-info">NGO Controller accounts require Super Admin approval. Submit your NGO details for verification.</div>
+        <h4 style="margin:4px 0 8px">NGO Details</h4>
+        <div class="form-grid">
+          <div class="field"><label>NGO name *</label><input class="input" id="nrNgoName" required></div>
+          <div class="field"><label>Registration number *</label><input class="input" id="nrRegNo" required></div>
+          <div class="field"><label>Official email *</label><input class="input" type="email" id="nrEmail" required></div>
+          <div class="field"><label>Phone *</label><input class="input" id="nrPhone" required></div>
+          <div class="field full"><label>Registered address *</label><input class="input" id="nrAddress" required></div>
+          <div class="field full"><label>Description</label><input class="input" id="nrDesc"></div>
+          <div class="field full"><label>Mission</label><input class="input" id="nrMission"></div>
+        </div>
+        <h4 style="margin:4px 0 8px">Controller Account</h4>
+        <div class="form-grid">
+          <div class="field"><label>Controller name *</label><input class="input" id="nrCtrlName" required></div>
+          <div class="field"><label>Controller email *</label><input class="input" type="email" id="nrCtrlEmail" required></div>
+          <div class="field full"><label>Supporting documents (list URLs/names)</label><input class="input" id="nrDocs" placeholder="reg-cert.pdf, 80g-certificate.pdf"></div>
+          <div class="field"><label>Password *</label><input class="input" type="password" id="nrPass" required minlength="8"></div>
+          <div class="field"><label>Confirm password *</label><input class="input" type="password" id="nrPass2" required minlength="8"></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Submit Registration Request</button>
+      </form>
+    </div>
+    <div class="modal-foot">By continuing you agree to NGO Hub's Terms &amp; Privacy Policy.</div>
+  </div>
+</div>
+
+<script>
+
+const API = (path, opts={}) => {
+  const tok = sessionStorage.getItem('ngohub_token') || localStorage.getItem('ngohub_token') || '';
+  const headers = {'Content-Type':'application/json', ...(opts.headers||{})};
+  if (tok) headers['Authorization'] = 'Bearer ' + tok;
+  return fetch(path, {...opts, headers}).then(async r => {
+    const isFile = r.headers.get('content-type') && r.headers.get('content-type').indexOf('json') < 0;
+    if (isFile) return r;
+    const data = await r.json().catch(()=>({}));
+    if (!r.ok) throw {status:r.status, ...data};
+    return data;
+  });
+};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function fmtMoney(n){n=Number(n||0);return '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});}
+function fmtDate(d){if(!d)return'-';const dt=new Date(d);if(isNaN(dt))return'-';return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+function fmtDateTime(d){if(!d)return'-';const dt=new Date(d);if(isNaN(dt))return'-';return dt.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function toast(msg,type){
+  const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+(type||'ok');
+  setTimeout(()=>t.className='toast',3000);
+}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+
+let SESSION=null;   // {token,role,user_id,name,email,ngo_id}
+
+/* ---------- AUTH UI ---------- */
+function openAuth(mode){document.getElementById('authModal').classList.add('show');switchAuth(mode||'login');}
+function closeAuth(){document.getElementById('authModal').classList.remove('show');}
+function switchAuth(mode){
+  ['tabLogin','tabSignup'].forEach(t=>document.getElementById(t).classList.remove('active'));
+  ['loginForm','signupForm','saForm','ngoReqForm'].forEach(f=>document.getElementById(f).classList.add('hidden'));
+  const sub=document.getElementById('authSub');
+  if(mode==='login'){document.getElementById('tabLogin').classList.add('active');document.getElementById('loginForm').classList.remove('hidden');sub.textContent='Sign in to your account';}
+  else if(mode==='signup'){document.getElementById('tabSignup').classList.add('active');document.getElementById('signupForm').classList.remove('hidden');sub.textContent='Create your account';renderSignupFields();}
+  else if(mode==='superadmin'){document.getElementById('saForm').classList.remove('hidden');sub.textContent='Super Admin login';}
+  else if(mode==='ngo_request'){document.getElementById('ngoReqForm').classList.remove('hidden');sub.textContent='NGO Registration Request';}
+  document.getElementById('alertBox').innerHTML='';
+}
+function authAlert(msg,type){document.getElementById('alertBox').innerHTML='<div class="alert alert-'+(type||'err')+'">'+msg+'</div>';}
+function pickLoginRole(r){
+  document.querySelectorAll('#loginRolePick .rp').forEach(x=>x.classList.toggle('active',x.dataset.role===r));
+  document.getElementById('loginRole').value=r;
+}
+function pickSignupRole(r){
+  document.querySelectorAll('#signupRolePick .rp').forEach(x=>x.classList.toggle('active',x.dataset.role===r));
+  document.getElementById('signupRole').value=r;
+  renderSignupFields();
+}
+function renderSignupFields(){
+  const r=document.getElementById('signupRole').value;
+  const f=document.getElementById('signupFields');
+  if(!r){f.innerHTML='<p class="help">Select a role to continue.</p>';return;}
+  let html='<div class="field"><label>Full name *</label><input class="input" id="suName" required></div>'+
+    '<div class="field"><label>Email *</label><input class="input" type="email" id="suEmail" required></div>'+
+    '<div class="field"><label>Phone</label><input class="input" id="suPhone"></div>'+
+    '<div class="field"><label>Password *</label><input class="input" type="password" id="suPass" required minlength="8"></div>';
+  if(r==='volunteer'){
+    html+='<div class="field full"><label>Skills (select all that apply)</label>'+
+      '<div id="suSkills" style="display:flex;flex-wrap:wrap;gap:8px">'+SKILLS.map(s=>'<label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400"><input type="checkbox" value="'+s+'"> '+s+'</label>').join('')+'</div></div>'+
+      '<div class="field full"><label>Availability</label><select id="suAvail"><option>Weekdays</option><option>Weekends</option><option>Full-time</option><option>Flexible</option><option>Mornings</option><option>Evenings</option></select></div>';
+  } else {
+    html+='<div class="field full"><label>Address (optional)</label><input class="input" id="suAddress"></div>';
+  }
+  f.innerHTML=html;
+}
+const SKILLS=['Teaching','First Aid','Medical','Logistics','Driving','Cooking','IT','Management','Mentoring','Photography'];
+
+async function doLogin(e){
+  e.preventDefault();
+  const email=val('loginEmail'),pass=document.getElementById('loginPass').value,role=val('loginRole');
+  if(!email||!pass){authAlert('Enter email and password.','err');return;}
+  try{
+    const d=await API('/api/auth/login',{method:'POST',body:JSON.stringify({email,password:pass,role})});
+    saveSession(d);closeAuth();enterApp();toast('Welcome back, '+d.name+'!','ok');
+  }catch(err){authAlert(esc(err.error||'Login failed'),'err');}
+}
+async function doSignup(e){
+  e.preventDefault();
+  const role=val('signupRole');if(!role){authAlert('Select a role.','err');return;}
+  const name=val('suName'),email=val('suEmail'),pass=document.getElementById('suPass').value,phone=val('suPhone');
+  const skills=role==='volunteer'?Array.from(document.querySelectorAll('#suSkills input:checked')).map(c=>c.value):[];
+  const availability=role==='volunteer'?val('suAvail'):'';
+  const address=role==='donor'?val('suAddress'):'';
+  try{
+    const d=await API('/api/auth/register',{method:'POST',body:JSON.stringify({role,name,email,password:pass,phone,skills,availability,address})});
+    saveSession(d);closeAuth();enterApp();toast('Welcome to NGO Hub, '+d.name+'!','ok');
+  }catch(err){authAlert(esc(err.error||'Registration failed'),'err');}
+}
+async function doSALogin(e){
+  e.preventDefault();
+  const email=val('saEmail'),pass=document.getElementById('saPass').value;
+  try{
+    const d=await API('/api/auth/login',{method:'POST',body:JSON.stringify({email,password:pass,role:'super_admin'})});
+    saveSession(d);closeAuth();enterApp();toast('Super Admin logged in','ok');
+  }catch(err){authAlert(esc(err.error||'Login failed'),'err');}
+}
+async function doNgoRequest(e){
+  e.preventDefault();
+  const pass=document.getElementById('nrPass').value,pass2=document.getElementById('nrPass2').value;
+  if(pass!==pass2){authAlert('Passwords do not match.','err');return;}
+  const docs=val('nrDocs')?val('nrDocs').split(',').map(s=>s.trim()):[];
+  try{
+    const d=await API('/api/auth/ngo-register-request',{method:'POST',body:JSON.stringify({
+      ngo_name:val('nrNgoName'),reg_number:val('nrRegNo'),official_email:val('nrEmail'),phone:val('nrPhone'),
+      address:val('nrAddress'),description:val('nrDesc'),mission:val('nrMission'),
+      controller_name:val('nrCtrlName'),controller_email:val('nrCtrlEmail'),controller_password:pass,documents:docs
+    })});
+    authAlert(d.message,'ok');
+    setTimeout(()=>switchAuth('login'),2500);
+  }catch(err){authAlert(esc(err.error||'Submission failed'),'err');}
+}
+function saveSession(d){
+  SESSION={token:d.token,role:d.role,user_id:d.user_id,name:d.name,email:d.email,ngo_id:d.ngo_id};
+  localStorage.setItem('ngohub_token',d.token);
+  localStorage.setItem('ngohub_session',JSON.stringify(SESSION));
+}
+function logout(){
+  API('/api/auth/logout',{method:'POST'}).catch(()=>{}).finally(()=>{
+    localStorage.removeItem('ngohub_token');localStorage.removeItem('ngohub_session');SESSION=null;
+    document.getElementById('app').innerHTML='';showLanding();
+  });
+}
+async function restoreSession(){
+  const tok=localStorage.getItem('ngohub_token');
+  if(!tok){showLanding();return;}
+  try{
+    const d=await API('/api/auth/me');
+    SESSION={token:tok,role:d.role,user_id:d.user_id,name:d.name,email:d.email,ngo_id:d.ngo_id,phone:d.phone,address:d.address};
+    enterApp();
+  }catch(e){localStorage.removeItem('ngohub_token');localStorage.removeItem('ngohub_session');showLanding();}
+}
+
+/* ---------- LANDING ---------- */
+function showLanding(){
+  document.getElementById('app').innerHTML=`
+  <div class="landing">
+    <div class="ltop">
+      <div class="brand"><div class="logo">🤝</div> NGO <span class="teal-dot">Hub</span></div>
+      <div><button class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="openAuth('login')">Login</button>
+      <button class="btn btn-primary" onclick="openAuth('signup')">Get Started</button></div>
+    </div>
+    <div class="hero">
+      <div class="hero-text">
+        <h1>One platform for <span style="color:var(--teal)">NGOs, Volunteers &amp; Donors</span></h1>
+        <p>NGO Hub connects verified NGOs with volunteers and donors through a secure, role-based platform. Apply to volunteer, donate money or goods, and manage your NGO — all in one place.</p>
+        <button class="btn btn-primary" style="font-size:16px;padding:13px 26px" onclick="openAuth('signup')">Get Started Free →</button>
+        <div class="feat">
+          <div class="f"><b>🤝 Volunteers</b><br><small style="color:#94a3b8">Find opportunities, track hours &amp; points</small></div>
+          <div class="f"><b>💝 Donors</b><br><small style="color:#94a3b8">Donate money or goods with receipts</small></div>
+          <div class="f"><b>🏢 NGOs</b><br><small style="color:#94a3b8">Manage donations, volunteers &amp; inventory</small></div>
+          <div class="f"><b>🔒 Secure</b><br><small style="color:#94a3b8">Verified NGOs, role-based access, data isolation</small></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center">
+        <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:30px;max-width:360px;color:#fff">
+          <h3 style="color:#fff;margin-top:0">Choose your portal</h3>
+          <div style="display:grid;gap:12px;margin-top:14px">
+            <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:14px;cursor:pointer" onclick="openAuth('signup');pickSignupRole('volunteer')"><b>🤝 Volunteer Portal</b><br><small style="color:#cbd5e1">Apply to opportunities, earn points</small></div>
+            <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:14px;cursor:pointer" onclick="openAuth('signup');pickSignupRole('donor')"><b>💝 Donor Portal</b><br><small style="color:#cbd5e1">Donate &amp; track your contributions</small></div>
+            <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:14px;cursor:pointer" onclick="openAuth('ngo_request')"><b>🏢 NGO Controller Portal</b><br><small style="color:#cbd5e1">Verified NGOs only — request access</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- APP SHELL ---------- */
+function enterApp(){
+  const role=SESSION.role;
+  document.getElementById('app').innerHTML=`
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">${sidebarHTML(role)}</aside>
+      <div class="main">
+        <div class="topbar">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <h1 id="pageTitle">Dashboard</h1>
+          <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+        </div>
+        <div class="content" id="content"></div>
+      </div>
+    </div>`;
+  const first=NAV[role][0].key;
+  navigate(first);
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+const NAV={
+  volunteer:[
+    {key:'v_dashboard',label:'Dashboard',ic:'📊'},
+    {key:'v_profile',label:'My Profile',ic:'👤'},
+    {key:'v_opportunities',label:'Opportunities',ic:'🔍'},
+    {key:'v_applications',label:'My Applications',ic:'📋'},
+  ],
+  donor:[
+    {key:'d_dashboard',label:'Dashboard',ic:'📊'},
+    {key:'d_donate',label:'Make a Donation',ic:'💝'},
+    {key:'d_history',label:'Donation History',ic:'📜'},
+    {key:'d_profile',label:'My Profile',ic:'👤'},
+  ],
+  ngo_controller:[
+    {key:'n_dashboard',label:'Dashboard',ic:'📊'},
+    {key:'n_donations',label:'Donations',ic:'💰'},
+    {key:'n_volunteers',label:'Volunteers',ic:'🤝'},
+    {key:'n_opportunities',label:'Opportunities',ic:'📅'},
+    {key:'n_inventory',label:'Inventory',ic:'📦'},
+    {key:'n_finance',label:'Finance',ic:'📈'},
+    {key:'n_profile',label:'NGO Profile',ic:'🏢'},
+    {key:'n_logs',label:'Activity Logs',ic:'🔔'},
+  ],
+  super_admin:[
+    {key:'s_dashboard',label:'Dashboard',ic:'📊'},
+    {key:'s_requests',label:'NGO Requests',ic:'🏢'},
+    {key:'s_ngos',label:'Registered NGOs',ic:'📋'},
+    {key:'s_logs',label:'Activity Logs',ic:'🔔'},
+  ]
+};
+function sidebarHTML(role){
+  const items=NAV[role].map(n=>`<div class="nav-item" id="nav_${n.key}" onclick="navigate('${n.key}')"><span>${n.ic}</span> ${n.label}</div>`).join('');
+  const initials=(SESSION.name||'?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  return `<div class="sbrand"><div class="logo">🤝</div> NGO <span class="teal-dot">Hub</span></div>
+    <nav>${items}</nav>
+    <div class="sfoot"><div class="user-chip"><div class="avatar">${initials}</div><div style="overflow:hidden"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(SESSION.name)}</div><div style="font-size:11px;color:#94a3b8;text-transform:capitalize">${role.replace('_',' ')}</div></div></div></div>`;
+}
+function navigate(key){
+  document.querySelectorAll('.sidebar .nav-item').forEach(n=>n.classList.remove('active'));
+  const navEl=document.getElementById('nav_'+key);
+  if(navEl){navEl.classList.add('active');document.getElementById('pageTitle').textContent=NAV[SESSION.role].find(n=>n.key===key).label;}
+  document.getElementById('sidebar').classList.remove('open');
+  const fn=ROUTES[key];
+  if(fn)fn();else document.getElementById('content').innerHTML='<div class="empty">Coming soon</div>';
+}
+const ROUTES={};
+
+/* shared UI helpers */
+function statCard(icCls,label,val,trend){
+  return `<div class="stat-card"><div class="sc-top"><div class="sc-ic ${icCls}">${icCls==='sc-teal'?'📊':icCls==='sc-navy'?'🏢':icCls==='sc-green'?'✅':icCls==='sc-amber'?'⚠':'📊'}</div></div><div class="sc-label">${label}</div><div class="sc-val">${val}</div><div class="sc-trend">${trend||''}</div></div>`;
+}
+function card(title,inner,right){return `<div class="card"><div class="card-title"><h3>${title}</h3>${right||''}</div><div class="card-body">${inner}</div></div>`;}
+function statusTag(s){
+  s=(s||'').toLowerCase();
+  const map={pending:'tag-amber',approved:'tag-teal',rejected:'tag-red',completed:'tag-green',verified:'tag-green',active:'tag-green',suspended:'tag-red',open:'tag-green',closed:'tag-navy','n/a':'tag-navy',failed:'tag-red'};
+  return `<span class="tag ${map[s]||'tag-navy'}">${esc(s)}</span>`;
+}
+function openModal(title,body,sub){
+  const m=document.createElement('div');m.className='modal-overlay show';m.id='dynModal';
+  m.innerHTML=`<div class="modal"><div class="modal-head"><h2>${title}</h2>${sub?'<p>'+sub+'</p>':''}</div><div class="modal-body">${body}</div></div>`;
+  m.addEventListener('click',e=>{if(e.target===m)m.remove();});
+  document.body.appendChild(m);
+}
+function closeModal(){const m=document.getElementById('dynModal');if(m)m.remove();}
+function modalOpen(){return !!document.getElementById('dynModal');}
+
+window.addEventListener('DOMContentLoaded',restoreSession);
+
+
+/* ============ VOLUNTEER PORTAL ============ */
+ROUTES.v_dashboard = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/volunteer/dashboard');
+    const v=d.volunteer||{}, st=d.stats||{}, u=d.user||{};
+    const sg=el('div','grid stat-grid');
+    sg.innerHTML=
+      statCard('sc-green','Activities Completed',st.activities_completed||0,'Total activities verified')+
+      statCard('sc-teal','Hours Contributed',(st.total_hours||0)+'h','Volunteer hours logged')+
+      statCard('sc-amber','Points Earned',st.points||0,'10 points per hour')+
+      statCard('sc-navy','Applications',st.applications||0,'Opportunities applied to');
+    c.innerHTML='';
+    c.appendChild(sg);
+    const cg=el('div','grid grid-2');
+    // profile summary
+    cg.innerHTML+=card('My Profile',
+      `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <div class="sc-ic sc-teal" style="width:64px;height:64px;border-radius:50%;font-size:26px">${((u.name||'?')[0]||'?').toUpperCase()}</div>
+        <div><div style="font-size:18px;font-weight:700;color:var(--navy)">${esc(u.name)}</div>
+        <div style="color:var(--muted);font-size:13px">${esc(u.email)}</div>
+        <div style="margin-top:4px">${statusTag(v.status||'Active')}</div></div>
+      </div>
+      <div style="display:grid;gap:8px;margin-top:16px;font-size:13px">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span style="color:var(--muted)">Skills</span><b>${esc(v.skills||'None set')}</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span style="color:var(--muted)">Availability</span><b>${esc(v.availability||'-')}</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span style="color:var(--muted)">Registered NGO</span><b>${d.ngo?esc(d.ngo.name):'Not yet assigned'}</b></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:var(--muted)">Contact</span><b>${esc(u.phone||'-')}</b></div>
+      </div>`);
+    // recent applications
+    let appHtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Activity</th><th>NGO</th><th>Date</th><th>Status</th></tr></thead><tbody>';
+    if(!d.applications||!d.applications.length)appHtml+='<tr><td colspan="4"><div class="empty">No applications yet. Browse opportunities →</div></td></tr>';
+    d.applications.slice(0,5).forEach(a=>{appHtml+=`<tr><td><b>${esc(a.title)}</b></td><td>${esc(a.ngo_name)}</td><td>${fmtDate(a.activity_date)}</td><td>${statusTag(a.status)}</td></tr>`;});
+    appHtml+='</tbody></table></div>';
+    cg.innerHTML+=card('Recent Applications',appHtml,'<button class="btn btn-ghost btn-sm" onclick="navigate(\'v_applications\')">View all</button>');
+    c.appendChild(cg);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+
+ROUTES.v_profile = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/volunteer/profile');
+    const u=d.user||{}, v=d.volunteer||{}, ngo=d.ngo||{};
+    const skills=(v.skills||'').split(',').filter(Boolean);
+    c.innerHTML=card('Volunteer Profile',
+      `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px">
+        <div class="sc-ic sc-teal" style="width:72px;height:72px;border-radius:50%;font-size:30px">${((u.name||'?')[0]||'?').toUpperCase()}</div>
+        <div><div style="font-size:20px;font-weight:700;color:var(--navy)">${esc(u.name)}</div>
+        <div style="color:var(--muted)">${esc(u.email)}</div>
+        <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap">${statusTag(v.status||'Active')}<span class="tag tag-navy">Volunteer ID: #${v.id||u.id}</span></div></div>
+      </div>
+      <form onsubmit="saveVolProfile(event)">
+        <div class="form-grid">
+          <div class="field"><label>Full name</label><input class="input" id="vpName" value="${esc(u.name||'')}"></div>
+          <div class="field"><label>Email</label><input class="input" value="${esc(u.email||'')}" disabled style="background:#f8fafc"></div>
+          <div class="field"><label>Phone</label><input class="input" id="vpPhone" value="${esc(u.phone||'')}"></div>
+          <div class="field"><label>Availability</label><select id="vpAvail">${['Weekdays','Weekends','Full-time','Flexible','Mornings','Evenings'].map(a=>`<option ${v.availability===a?'selected':''}>${a}</option>`).join('')}</select></div>
+          <div class="field full"><label>Skills (hold Ctrl/Cmd to multi-select)</label><select id="vpSkills" multiple style="height:90px">${SKILLS.map(s=>`<option value="${s}" ${skills.includes(s)?'selected':''}>${s}</option>`).join('')}</select></div>
+          <div class="field full"><label>Address</label><input class="input" id="vpAddress" value="${esc(u.address||'')}"></div>
+        </div>
+        <div style="display:flex;gap:10px"><button class="btn btn-primary" type="submit">Update Profile</button></div>
+      </form>
+      <div style="display:grid;gap:8px;margin-top:20px;font-size:13px">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span style="color:var(--muted)">Registered NGO</span><b>${ngo?esc(ngo.name):'Not assigned yet'}</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span style="color:var(--muted)">Total hours</span><b style="color:var(--teal-2)">${v.total_hours||0}h</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span style="color:var(--muted)">Points</span><b style="color:var(--warn)">${v.points||0}</b></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:var(--muted)">Member since</span><b>${fmtDate(u.created_at)}</b></div>
+      </div>`);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+async function saveVolProfile(e){
+  e.preventDefault();
+  const skills=Array.from(document.getElementById('vpSkills').selectedOptions).map(o=>o.value);
+  try{
+    await API('/api/volunteer/profile',{method:'PUT',body:JSON.stringify({name:val('vpName'),phone:val('vpPhone'),address:val('vpAddress'),availability:val('vpAvail'),skills})});
+    toast('Profile updated','ok');navigate('v_profile');
+  }catch(err){toast(err.error||'Update failed','err');}
+}
+
+ROUTES.v_opportunities = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading opportunities…</div>';
+  try{
+    const d=await API('/api/volunteer/opportunities');
+    const mySkills=d.my_skills||[];
+    let html=`<div class="alert alert-info">Showing ${d.opportunities.length} open opportunities. ${mySkills.length?'Skills matched to you: '+mySkills.join(', '):'Set your skills in your profile for better matches.'}</div>`;
+    if(!d.opportunities.length){html+='<div class="empty">No opportunities available right now. Check back soon!</div>';}
+    d.opportunities.forEach(o=>{
+      const slotsLeft=o.slots-o.filled_slots;
+      html+=`<div class="opportunity-card ${o.matched?'matched':''}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:200px"><h4>${esc(o.title)} ${o.matched?'<span class="tag tag-teal" style="margin-left:6px">Matched</span>':''}</h4>
+          <div style="color:var(--muted);font-size:13px">${esc(o.ngo_name)} · ${esc(o.location)}</div></div>
+          <button class="btn btn-primary btn-sm" onclick="applyOpp(${o.id})" ${slotsLeft<=0?'disabled':''}>${slotsLeft<=0?'Full':'Apply Now'}</button>
+        </div>
+        <p style="margin:10px 0;font-size:13px;color:var(--ink)">${esc(o.description)}</p>
+        <div class="opp-meta">
+          <span>📅 ${fmtDate(o.activity_date)}</span>
+          <span>🕐 ${esc(o.start_time)} - ${esc(o.end_time)}</span>
+          <span>⏱ ${o.hours_required}h required</span>
+          <span>👥 ${slotsLeft} of ${o.slots} slots left</span>
+        </div>
+        ${o.required_skills?`<div style="margin-top:8px;font-size:12px;color:var(--muted)">Required skills: <b style="color:var(--navy)">${esc(o.required_skills)}</b></div>`:''}
+      </div>`;
+    });
+    c.innerHTML=html;
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+async function applyOpp(id){
+  if(!confirm('Apply for this opportunity?'))return;
+  try{
+    const d=await API('/api/volunteer/opportunities/'+id+'/apply',{method:'POST'});
+    toast(d.message,'ok');navigate('v_applications');
+  }catch(err){toast(err.error||'Application failed','err');}
+}
+
+ROUTES.v_applications = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/volunteer/applications');
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>Activity</th><th>NGO</th><th>Date</th><th>Hours</th><th>Status</th><th>Awarded</th></tr></thead><tbody>';
+    if(!d.applications.length)html+='<tr><td colspan="6"><div class="empty">No applications yet. <a onclick="navigate(\'v_opportunities\')">Browse opportunities →</a></div></td></tr>';
+    d.applications.forEach(a=>{
+      html+=`<tr><td><b>${esc(a.title)}</b></td><td>${esc(a.ngo_name)}</td><td>${fmtDate(a.activity_date)}</td><td>${a.hours_required}h</td><td>${statusTag(a.status)}</td><td>${a.verified?`<b style="color:var(--good)">+${a.hours_awarded}h / +${a.points_awarded}pts</b>`:'<span style="color:var(--muted)">—</span>'}</td></tr>`;
+    });
+    html+='</tbody></table></div>';
+    c.innerHTML=card('My Applications',html);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+
+
+/* ============ DONOR PORTAL ============ */
+let DONOR_NGOS=[];
+async function loadDonorNgos(){
+  if(DONOR_NGOS.length)return DONOR_NGOS;
+  const d=await API('/api/superadmin/public-ngos');
+  DONOR_NGOS=d.ngos||[];return DONOR_NGOS;
+}
+ROUTES.d_dashboard = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/donor/dashboard');
+    const u=d.user||{}, st=d.stats||{};
+    const sg=el('div','grid stat-grid');
+    sg.innerHTML=
+      statCard('sc-teal','Total Donations',st.total_donations||0,'All-time donations')+
+      statCard('sc-green','Amount Donated',fmtMoney(st.total_amount),'Verified monetary donations')+
+      statCard('sc-amber','Goods Donated',st.goods_donated||0,'Items donated')+
+      statCard('sc-navy','NGOs Supported',st.ngos_supported||0,'Distinct NGOs');
+    c.innerHTML='';c.appendChild(sg);
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>Receipt</th><th>Type</th><th>NGO</th><th>Details</th><th>Payment</th><th>Verification</th><th>Date</th><th></th></tr></thead><tbody>';
+    if(!d.donations.length)html+='<tr><td colspan="8"><div class="empty">No donations yet. <a onclick="navigate(\'d_donate\')">Make your first donation →</a></div></td></tr>';
+    d.donations.forEach(dn=>{
+      const det=dn.donation_type==='monetary'?fmtMoney(dn.amount):`${esc(dn.item_name)} × ${dn.quantity}`;
+      html+=`<tr><td><b>${esc(dn.receipt_no)}</b></td><td>${dn.donation_type==='monetary'?'<span class="tag tag-teal">Monetary</span>':'<span class="tag tag-navy">Goods</span>'}</td><td>${esc(dn.ngo_name)}</td><td>${det}</td><td>${statusTag(dn.payment_status)}</td><td>${statusTag(dn.verification_status)}</td><td>${fmtDate(dn.created_at)}</td><td><button class="btn btn-ghost btn-sm" onclick="downloadReceipt(${dn.id})">Receipt</button></td></tr>`;
+    });
+    html+='</tbody></table></div>';
+    c.appendChild(el('div','row-gap')).innerHTML=card('Donation History',html,'<button class="btn btn-primary btn-sm" onclick="navigate(\'d_donate\')">+ New Donation</button>');
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+
+ROUTES.d_donate = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const ngos=await loadDonorNgos();
+    if(!ngos.length){c.innerHTML='<div class="alert alert-info">No verified NGOs available yet. Please check back later.</div>';return;}
+    const ngoOpts=ngos.map(n=>`<option value="${n.id}">${esc(n.name)} — ${esc(n.address||'')}</option>`).join('');
+    c.innerHTML=`
+      <div class="subtabs" style="margin-bottom:18px">
+        <button class="active" id="dtMon" onclick="donationType('monetary')">💰 Monetary Donation</button>
+        <button id="dtGoods" onclick="donationType('goods')">📦 Goods Donation</button>
+      </div>
+      <div id="donMonForm">${monetaryFormHTML(ngoOpts)}</div>
+      <div id="donGoodsForm" class="hidden">${goodsFormHTML(ngoOpts)}</div>`;
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+function donationType(t){
+  document.getElementById('dtMon').classList.toggle('active',t==='monetary');
+  document.getElementById('dtGoods').classList.toggle('active',t==='goods');
+  document.getElementById('donMonForm').classList.toggle('hidden',t!=='monetary');
+  document.getElementById('donGoodsForm').classList.toggle('hidden',t!=='goods');
+}
+function monetaryFormHTML(ngoOpts){
+  return card('Monetary Donation',`
+    <div class="alert alert-info">This is a demonstration payment flow. No real payment is processed. The donation is recorded only after you confirm the payment.</div>
+    <form onsubmit="initiateMonetary(event)">
+      <div class="form-grid">
+        <div class="field full"><label>Select NGO *</label><select id="dmNgo" required><option value="">— choose an NGO —</option>${ngoOpts}</select></div>
+        <div class="field"><label>Donation amount (₹) *</label><input class="input" type="number" min="1" id="dmAmount" required placeholder="5000"></div>
+        <div class="field"><label>Notes (optional)</label><input class="input" id="dmNotes"></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Proceed to Payment</button>
+    </form>`);
+}
+function goodsFormHTML(ngoOpts){
+  return card('Goods Donation',`
+    <form onsubmit="submitGoods(event)">
+      <div class="form-grid">
+        <div class="field full"><label>Select NGO *</label><select id="dgNgo" required><option value="">— choose an NGO —</option>${ngoOpts}</select></div>
+        <div class="field"><label>Item name *</label><input class="input" id="dgItem" required placeholder="Rice sacks"></div>
+        <div class="field"><label>Category *</label><select id="dgCat" required>${['Food','Clothing','Medical','Stationery','Equipment','Other'].map(c=>`<option>${c}</option>`).join('')}</select></div>
+        <div class="field"><label>Quantity *</label><input class="input" type="number" min="1" id="dgQty" required placeholder="50"></div>
+        <div class="field"><label>Condition *</label><select id="dgCond" required><option>New</option><option>Good</option><option>Used</option></select></div>
+        <div class="field full"><label>Pickup / delivery details</label><input class="input" id="dgPickup" placeholder="Pickup address or delivery note"></div>
+        <div class="field full"><label>Notes (optional)</label><input class="input" id="dgNotes"></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Submit Goods Donation</button>
+    </form>`);
+}
+async function initiateMonetary(e){
+  e.preventDefault();
+  const ngo=val('dmNgo'),amount=val('dmAmount');
+  if(!ngo||!amount){toast('Select NGO and amount','err');return;}
+  try{
+    const d=await API('/api/donor/donate/monetary/initiate',{method:'POST',body:JSON.stringify({ngo_id:Number(ngo),amount:Number(amount),notes:val('dmNotes')})});
+    openPaymentModal(d);
+  }catch(err){toast(err.error||'Failed','err');}
+}
+function openPaymentModal(d){
+  openModal('Confirm Payment',`
+    <div class="alert alert-info">Demo payment gateway. No real card is charged.</div>
+    <div style="background:#f8fafc;border-radius:10px;padding:16px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;padding:5px 0"><span style="color:var(--muted)">NGO</span><b>${esc(d.ngo_name)}</b></div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0"><span style="color:var(--muted)">Amount</span><b style="color:var(--good)">${fmtMoney(d.amount)}</b></div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0"><span style="color:var(--muted)">Receipt no.</span><b>${esc(d.receipt_no)}</b></div>
+    </div>
+    <div class="form-grid">
+      <div class="field full"><label>Card number (demo)</label><input class="input" value="4242 4242 4242 4242" id="pmCard"></div>
+      <div class="field"><label>Expiry</label><input class="input" value="12/28" id="pmExp"></div>
+      <div class="field"><label>CVV</label><input class="input" type="password" value="123" id="pmCvv"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-primary" onclick="confirmMonetary(${d.donation_id})">Pay ${fmtMoney(d.amount)}</button>
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button></div>
+  `,'Demo payment — no real charge');
+}
+async function confirmMonetary(did){
+  try{
+    const d=await API('/api/donor/donate/monetary/confirm',{method:'POST',body:JSON.stringify({donation_id:did})});
+    closeModal();toast('Donation confirmed! Receipt generated.','ok');
+    // confirmation page
+    document.getElementById('content').innerHTML=`
+      <div class="card"><div class="card-body" style="text-align:center;padding:40px">
+        <div style="font-size:54px;margin-bottom:12px">✅</div>
+        <h2 style="color:var(--good)">Donation Successful!</h2>
+        <p style="color:var(--muted);margin:8px 0 20px">${esc(d.message)}</p>
+        <div style="display:flex;gap:10px;justify-content:center"><button class="btn btn-primary" onclick="downloadReceipt(${did})">Download Receipt</button>
+        <button class="btn btn-ghost" onclick="navigate('d_history')">View History</button></div>
+      </div></div>`;
+  }catch(err){toast(err.error||'Payment failed','err');}
+}
+async function submitGoods(e){
+  e.preventDefault();
+  try{
+    const d=await API('/api/donor/donate/goods',{method:'POST',body:JSON.stringify({
+      ngo_id:Number(val('dgNgo')),item_name:val('dgItem'),item_category:val('dgCat'),quantity:Number(val('dgQty')),
+      item_condition:val('dgCond'),pickup_delivery:val('dgPickup'),notes:val('dgNotes')
+    })});
+    toast('Goods donation submitted!','ok');
+    document.getElementById('content').innerHTML=`
+      <div class="card"><div class="card-body" style="text-align:center;padding:40px">
+        <div style="font-size:54px;margin-bottom:12px">📦</div>
+        <h2 style="color:var(--teal-2)">Goods Donation Submitted</h2>
+        <p style="color:var(--muted);margin:8px 0 4px">Receipt: <b>${esc(d.receipt_no)}</b></p>
+        <p style="color:var(--muted);margin:0 0 20px">The NGO will verify receipt and update inventory.</p>
+        <div style="display:flex;gap:10px;justify-content:center"><button class="btn btn-primary" onclick="downloadReceipt(${d.donation_id})">Download Receipt</button>
+        <button class="btn btn-ghost" onclick="navigate('d_history')">View History</button></div>
+      </div></div>`;
+  }catch(err){toast(err.error||'Submission failed','err');}
+}
+
+ROUTES.d_history = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/donor/donations');
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>Receipt</th><th>Type</th><th>NGO</th><th>Details</th><th>Payment</th><th>Verification</th><th>Date</th><th></th></tr></thead><tbody>';
+    if(!d.donations.length)html+='<tr><td colspan="8"><div class="empty">No donations yet. <a onclick="navigate(\'d_donate\')">Make a donation →</a></div></td></tr>';
+    d.donations.forEach(dn=>{
+      const det=dn.donation_type==='monetary'?fmtMoney(dn.amount):`${esc(dn.item_name)} × ${dn.quantity}`;
+      html+=`<tr><td><b>${esc(dn.receipt_no)}</b></td><td>${dn.donation_type==='monetary'?'<span class="tag tag-teal">Monetary</span>':'<span class="tag tag-navy">Goods</span>'}</td><td>${esc(dn.ngo_name)}</td><td>${det}</td><td>${statusTag(dn.payment_status)}</td><td>${statusTag(dn.verification_status)}</td><td>${fmtDate(dn.created_at)}</td><td><button class="btn btn-ghost btn-sm" onclick="downloadReceipt(${dn.id})">Receipt</button></td></tr>`;
+    });
+    html+='</tbody></table></div>';
+    c.innerHTML=card('Donation History',html,'<button class="btn btn-primary btn-sm" onclick="navigate(\'d_donate\')">+ New Donation</button>');
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+function downloadReceipt(did){
+  const tok=localStorage.getItem('ngohub_token');
+  // open receipt in new tab via a form POST (so auth header works) — simpler: fetch blob
+  fetch('/api/donor/donations/'+did+'/receipt',{headers:{'Authorization':'Bearer '+tok}})
+    .then(r=>r.blob()).then(b=>{
+      const url=URL.createObjectURL(b);
+      const w=window.open(url);
+      setTimeout(()=>{if(w)w.print();},500);
+    }).catch(()=>toast('Could not load receipt','err'));
+}
+
+ROUTES.d_profile = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/donor/profile');
+    const u=d.user||{};
+    c.innerHTML=card('Donor Profile',
+      `<div style="display:flex;gap:18px;align-items:center;margin-bottom:18px">
+        <div class="sc-ic sc-teal" style="width:64px;height:64px;border-radius:50%;font-size:26px">${((u.name||'?')[0]||'?').toUpperCase()}</div>
+        <div><div style="font-size:18px;font-weight:700">${esc(u.name)}</div><div style="color:var(--muted)">${esc(u.email)}</div>
+        <span class="tag tag-navy" style="margin-top:4px;display:inline-block">Donor ID: #${u.id}</span></div>
+      </div>
+      <form onsubmit="saveDonorProfile(event)">
+        <div class="form-grid">
+          <div class="field"><label>Full name</label><input class="input" id="dpName" value="${esc(u.name||'')}"></div>
+          <div class="field"><label>Email</label><input class="input" value="${esc(u.email||'')}" disabled style="background:#f8fafc"></div>
+          <div class="field"><label>Phone</label><input class="input" id="dpPhone" value="${esc(u.phone||'')}"></div>
+          <div class="field"><label>Member since</label><input class="input" value="${fmtDate(u.created_at)}" disabled style="background:#f8fafc"></div>
+          <div class="field full"><label>Address</label><input class="input" id="dpAddress" value="${esc(u.address||'')}"></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Update Profile</button>
+      </form>`);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+async function saveDonorProfile(e){
+  e.preventDefault();
+  try{
+    await API('/api/donor/profile',{method:'PUT',body:JSON.stringify({name:val('dpName'),phone:val('dpPhone'),address:val('dpAddress')})});
+    toast('Profile updated','ok');navigate('d_profile');
+  }catch(err){toast(err.error||'Update failed','err');}
+}
+
+
+/* ============ NGO CONTROLLER PORTAL ============ */
+ROUTES.n_dashboard = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/ngo/dashboard');
+    const ngo=d.ngo||{}, st=d.stats||{};
+    const sg=el('div','grid stat-grid');
+    sg.innerHTML=
+      statCard('sc-green','Donations Received',fmtMoney(st.monetary_donations||0),`${st.monetary_count||0} monetary donations`)+
+      statCard('sc-teal','Volunteers',st.volunteers||0,`${st.pending_apps||0} pending applications`)+
+      statCard('sc-amber','Completed Activities',st.completed_activities||0,'Verified volunteer work')+
+      statCard('sc-navy','Inventory Items',st.inventory_items||0,`${st.inventory_units||0} units in stock`);
+    c.innerHTML='';c.appendChild(sg);
+    const sg2=el('div','grid stat-grid');
+    sg2.innerHTML=
+      statCard('sc-navy','Goods Received',st.goods_donations||0,`${st.goods_count||0} goods donations`)+
+      statCard('sc-amber','Pending Verifications',st.pending_verifications||0,'Donations to verify')+
+      statCard('sc-teal','Open Opportunities',st.opportunities||0,'Active listings')+
+      statCard('sc-red','Low Stock Alerts',st.low_stock||0,'Items at/below reorder');
+    c.appendChild(sg2);
+    const cg=el('div','grid grid-2');
+    // recent applications
+    let appHtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Volunteer</th><th>Activity</th><th>Date</th><th>Status</th></tr></thead><tbody>';
+    if(!d.recent_applications||!d.recent_applications.length)appHtml+='<tr><td colspan="4"><div class="empty">No applications yet.</div></td></tr>';
+    d.recent_applications.forEach(a=>{appHtml+=`<tr><td><b>${esc(a.volunteer_name)}</b></td><td>${esc(a.opp_title)}</td><td>${fmtDate(a.activity_date)}</td><td>${statusTag(a.status)}</td></tr>`;});
+    appHtml+='</tbody></table></div>';
+    cg.innerHTML+=card('Recent Applications',appHtml,'<button class="btn btn-ghost btn-sm" onclick="navigate(\'n_volunteers\')">Manage</button>');
+    // recent donations
+    let donHtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Donor</th><th>Type</th><th>Amount/Qty</th><th>Status</th></tr></thead><tbody>';
+    if(!d.recent_donations||!d.recent_donations.length)donHtml+='<tr><td colspan="4"><div class="empty">No donations yet.</div></td></tr>';
+    d.recent_donations.forEach(dn=>{const det=dn.donation_type==='monetary'?fmtMoney(dn.amount):`${esc(dn.item_name)} × ${dn.quantity}`;donHtml+=`<tr><td><b>${esc(dn.donor_name)}</b></td><td>${dn.donation_type==='monetary'?'Monetary':'Goods'}</td><td>${det}</td><td>${statusTag(dn.verification_status)}</td></tr>`;});
+    donHtml+='</tbody></table></div>';
+    cg.innerHTML+=card('Recent Donations',donHtml,'<button class="btn btn-ghost btn-sm" onclick="navigate(\'n_donations\')">Manage</button>');
+    c.appendChild(cg);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+
+ROUTES.n_donations = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/ngo/donations');
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>Receipt</th><th>Donor</th><th>Type</th><th>Details</th><th>Payment</th><th>Verification</th><th>Date</th><th>Action</th></tr></thead><tbody>';
+    if(!d.donations.length)html+='<tr><td colspan="8"><div class="empty">No donations received yet.</div></td></tr>';
+    d.donations.forEach(dn=>{
+      const det=dn.donation_type==='monetary'?fmtMoney(dn.amount):`${esc(dn.item_name)} × ${dn.quantity} (${esc(dn.item_condition)})`;
+      const act=dn.verification_status==='pending'?
+        `<button class="btn btn-primary btn-sm" onclick="verifyDonation(${dn.id},'verify')">Verify</button> <button class="btn btn-danger btn-sm" onclick="verifyDonation(${dn.id},'reject')">Reject</button>`:
+        statusTag(dn.verification_status);
+      html+=`<tr><td><b>${esc(dn.receipt_no)}</b></td><td><b>${esc(dn.donor_name)}</b><br><span style="color:var(--muted);font-size:11px">${esc(dn.donor_email)}</span></td><td>${dn.donation_type==='monetary'?'Monetary':'Goods'}</td><td>${det}</td><td>${statusTag(dn.payment_status)}</td><td>${statusTag(dn.verification_status)}</td><td>${fmtDate(dn.created_at)}</td><td>${act}</td></tr>`;
+    });
+    html+='</tbody></table></div>';
+    c.innerHTML=card('Donations Received',html);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+async function verifyDonation(id,action){
+  if(action==='reject'&&!confirm('Reject this donation?'))return;
+  try{
+    const d=await API('/api/ngo/donations/'+id+'/verify',{method:'POST',body:JSON.stringify({action})});
+    toast(d.message,'ok');navigate('n_donations');
+  }catch(err){toast(err.error||'Failed','err');}
+}
+
+ROUTES.n_volunteers = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const [vRes,aRes]=await Promise.all([API('/api/ngo/volunteers'),API('/api/ngo/applications')]);
+    const cg=el('div','grid grid-2');
+    // applications
+    let appHtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Volunteer</th><th>Activity</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>';
+    if(!aRes.applications.length)appHtml+='<tr><td colspan="5"><div class="empty">No applications.</div></td></tr>';
+    aRes.applications.forEach(a=>{
+      let act='';
+      if(a.status==='pending')act=`<button class="btn btn-primary btn-sm" onclick="reviewApp(${a.id},'approve')">Approve</button> <button class="btn btn-danger btn-sm" onclick="reviewApp(${a.id},'reject')">Reject</button>`;
+      else if(a.status==='approved')act=`<button class="btn btn-amber btn-sm" onclick="verifyComp(${a.id})">Verify Completion</button>`;
+      else act=statusTag(a.status);
+      appHtml+=`<tr><td><b>${esc(a.volunteer_name)}</b><br><span style="color:var(--muted);font-size:11px">${esc(a.volunteer_email)}</span></td><td>${esc(a.opp_title)}<br><span style="color:var(--muted);font-size:11px">${a.hours_required}h</span></td><td>${fmtDate(a.activity_date)}</td><td>${statusTag(a.status)}</td><td>${act}</td></tr>`;
+    });
+    appHtml+='</tbody></table></div>';
+    cg.innerHTML+=card('Volunteer Applications',appHtml);
+    // registered volunteers
+    let vHtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Skills</th><th>Hours</th><th>Points</th></tr></thead><tbody>';
+    if(!vRes.volunteers.length)vHtml+='<tr><td colspan="4"><div class="empty">No volunteers registered yet.</div></td></tr>';
+    vRes.volunteers.forEach(v=>{vHtml+=`<tr><td><b>${esc(v.name)}</b><br><span style="color:var(--muted);font-size:11px">${esc(v.email)}</span></td><td>${esc(v.skills||'-')}</td><td>${v.total_hours||0}h</td><td>${v.points||0}</td></tr>`;});
+    vHtml+='</tbody></table></div>';
+    cg.innerHTML+=card('Registered Volunteers',vHtml);
+    c.appendChild(cg);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+async function reviewApp(id,action){
+  if(action==='reject'&&!confirm('Reject this application?'))return;
+  try{
+    const d=await API('/api/ngo/applications/'+id+'/review',{method:'POST',body:JSON.stringify({action})});
+    toast(d.message,'ok');navigate('n_volunteers');
+  }catch(err){toast(err.error||'Failed','err');}
+}
+async function verifyComp(id){
+  if(!confirm('Verify this volunteer completed the activity? This awards hours and points.'))return;
+  try{
+    const d=await API('/api/ngo/applications/'+id+'/verify-completion',{method:'POST'});
+    toast(d.message,'ok');navigate('n_volunteers');
+  }catch(err){toast(err.error||'Failed','err');}
+}
+
+ROUTES.n_opportunities = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/ngo/opportunities');
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>Title</th><th>Date</th><th>Time</th><th>Hours</th><th>Slots</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+    if(!d.opportunities.length)html+='<tr><td colspan="7"><div class="empty">No opportunities yet. Create one →</div></td></tr>';
+    d.opportunities.forEach(o=>{
+      html+=`<tr><td><b>${esc(o.title)}</b><br><span style="color:var(--muted);font-size:11px">${esc(o.location)}</span></td><td>${fmtDate(o.activity_date)}</td><td>${esc(o.start_time)}-${esc(o.end_time)}</td><td>${o.hours_required}h</td><td>${o.filled_slots}/${o.slots}</td><td>${statusTag(o.status)}</td><td><div class="row-actions"><button class="icon-btn" onclick="editOpp(${o.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button><button class="icon-btn del" onclick="deleteOpp(${o.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button></div></td></tr>`;
+    });
+    html+='</tbody></table></div>';
+    c.innerHTML=card('Volunteering Opportunities',html,'<button class="btn btn-primary btn-sm" onclick="createOpp()">+ Create Opportunity</button>');
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+let _oppCache=[];
+async function createOpp(id){
+  const skills=SKILLS.map(s=>`<label style="display:inline-flex;align-items:center;gap:4px;font-size:13px;margin-right:8px"><input type="checkbox" value="${s}"> ${s}</label>`).join('');
+  const o=id?_oppCache.find(x=>x.id===id):null;
+  openModal(id?'Edit Opportunity':'Create Opportunity',`
+    <form onsubmit="saveOpp(event,${id||'null'})">
+      <div class="form-grid">
+        <div class="field full"><label>Activity title *</label><input class="input" id="oTitle" required value="${o?esc(o.title):''}"></div>
+        <div class="field full"><label>Description *</label><textarea class="input" id="oDesc" required rows="2">${o?esc(o.description):''}</textarea></div>
+        <div class="field full"><label>Location *</label><input class="input" id="oLoc" required value="${o?esc(o.location):''}"></div>
+        <div class="field"><label>Activity date *</label><input class="input" type="date" id="oDate" required value="${o?o.activity_date:''}"></div>
+        <div class="field"><label>Hours required *</label><input class="input" type="number" min="1" step="0.5" id="oHours" required value="${o?o.hours_required:''}"></div>
+        <div class="field"><label>Start time *</label><input class="input" type="time" id="oStart" required value="${o?o.start_time:''}"></div>
+        <div class="field"><label>End time *</label><input class="input" type="time" id="oEnd" required value="${o?o.end_time:''}"></div>
+        <div class="field"><label>Available slots *</label><input class="input" type="number" min="1" id="oSlots" required value="${o?o.slots:'1'}"></div>
+        <div class="field full"><label>Required skills</label><div id="oSkills">${skills}</div></div>
+      </div>
+      <div style="display:flex;gap:10px"><button class="btn btn-primary" type="submit">${id?'Update':'Create'}</button><button class="btn btn-ghost" type="button" onclick="closeModal()">Cancel</button></div>
+    </form>`);
+}
+async function editOpp(id){
+  if(!_oppCache.length){const d=await API('/api/ngo/opportunities');_oppCache=d.opportunities;}
+  createOpp(id);
+}
+async function saveOpp(e,id){
+  e.preventDefault();
+  const skills=Array.from(document.querySelectorAll('#oSkills input:checked')).map(c=>c.value);
+  const body={title:val('oTitle'),description:val('oDesc'),location:val('oLoc'),activity_date:val('oDate'),start_time:val('oStart'),end_time:val('oEnd'),hours_required:val('oHours'),slots:val('oSlots'),required_skills:skills};
+  try{
+    if(id)await API('/api/ngo/opportunities/'+id,{method:'PUT',body:JSON.stringify(body)});
+    else await API('/api/ngo/opportunities',{method:'POST',body:JSON.stringify(body)});
+    closeModal();toast('Opportunity '+(id?'updated':'created'),'ok');navigate('n_opportunities');
+  }catch(err){toast(err.error||'Failed','err');}
+}
+async function deleteOpp(id){
+  if(!confirm('Delete this opportunity?'))return;
+  try{const d=await API('/api/ngo/opportunities/'+id,{method:'DELETE'});toast(d.message,'ok');navigate('n_opportunities');}
+  catch(err){toast(err.error||'Failed','err');}
+}
+
+ROUTES.n_inventory = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/ngo/inventory');
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>Item</th><th>Category</th><th>Qty</th><th>Reorder</th><th>Location</th><th>Source</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+    if(!d.inventory.length)html+='<tr><td colspan="8"><div class="empty">No inventory items.</div></td></tr>';
+    d.inventory.forEach(it=>{
+      const low=Number(it.quantity)<=Number(it.reorder_level);
+      html+=`<tr><td><b>${esc(it.name)}</b></td><td>${esc(it.category||'-')}</td><td>${it.quantity}</td><td>${it.reorder_level||0}</td><td>${esc(it.location||'-')}</td><td>${esc(it.source||'-')}</td><td>${low?'<span class="tag tag-amber">Low</span>':'<span class="tag tag-green">OK</span>'}</td><td><div class="row-actions"><button class="btn btn-amber btn-sm" onclick="distributeInv(${it.id})" ${it.quantity<=0?'disabled':''}>Distribute</button><button class="icon-btn del" onclick="deleteInv(${it.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button></div></td></tr>`;
+    });
+    html+='</tbody></table></div>';
+    c.innerHTML=card('Inventory',html,'<button class="btn btn-primary btn-sm" onclick="addInv()">+ Add Item</button>');
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+function addInv(){
+  openModal('Add Inventory Item',`
+    <form onsubmit="saveInv(event)">
+      <div class="form-grid">
+        <div class="field"><label>Name *</label><input class="input" id="ivName" required></div>
+        <div class="field"><label>Category</label><select id="ivCat">${['Food','Clothing','Medical','Stationery','Equipment','Other'].map(c=>`<option>${c}</option>`).join('')}</select></div>
+        <div class="field"><label>Quantity *</label><input class="input" type="number" min="0" id="ivQty" required></div>
+        <div class="field"><label>Reorder level</label><input class="input" type="number" min="0" id="ivReorder" value="0"></div>
+        <div class="field"><label>Location</label><input class="input" id="ivLoc"></div>
+        <div class="field"><label>Unit cost</label><input class="input" type="number" min="0" step="0.01" id="ivCost" value="0"></div>
+      </div>
+      <div style="display:flex;gap:10px"><button class="btn btn-primary" type="submit">Add Item</button><button class="btn btn-ghost" type="button" onclick="closeModal()">Cancel</button></div>
+    </form>`);
+}
+async function saveInv(e){
+  e.preventDefault();
+  try{
+    await API('/api/ngo/inventory',{method:'POST',body:JSON.stringify({name:val('ivName'),category:val('ivCat'),quantity:Number(val('ivQty')),reorder_level:Number(val('ivReorder')),location:val('ivLoc'),unit_cost:Number(val('ivCost'))})});
+    closeModal();toast('Item added','ok');navigate('n_inventory');
+  }catch(err){toast(err.error||'Failed','err');}
+}
+function distributeInv(id){
+  openModal('Distribute Inventory',`
+    <form onsubmit="doDistribute(event,${id})">
+      <div class="field"><label>Quantity to distribute *</label><input class="input" type="number" min="1" id="diQty" required></div>
+      <div class="field"><label>Distributed to</label><input class="input" id="diTo"></div>
+      <div class="field"><label>Notes</label><input class="input" id="diNotes"></div>
+      <div style="display:flex;gap:10px"><button class="btn btn-amber" type="submit">Distribute</button><button class="btn btn-ghost" type="button" onclick="closeModal()">Cancel</button></div>
+    </form>`);
+}
+async function doDistribute(e,id){
+  e.preventDefault();
+  try{
+    await API('/api/ngo/inventory/'+id+'/distribute',{method:'POST',body:JSON.stringify({qty:Number(val('diQty')),to:val('diTo'),notes:val('diNotes')})});
+    closeModal();toast('Distributed','ok');navigate('n_inventory');
+  }catch(err){toast(err.error||'Failed','err');}
+}
+async function deleteInv(id){
+  if(!confirm('Delete this item?'))return;
+  try{await API('/api/ngo/inventory/'+id,{method:'DELETE'});toast('Deleted','ok');navigate('n_inventory');}
+  catch(err){toast(err.error||'Failed','err');}
+}
+
+ROUTES.n_finance = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/ngo/finance');
+    const inc=d.transactions.filter(t=>t.type==='Income').reduce((s,t)=>s+t.amount,0);
+    const exp=d.transactions.filter(t=>t.type==='Expense').reduce((s,t)=>s+t.amount,0);
+    const sg=el('div','grid stat-grid');
+    sg.innerHTML=statCard('sc-green','Total Income',fmtMoney(inc),'All income sources')+statCard('sc-amber','Total Expenses',fmtMoney(exp),'All expenditures')+statCard('sc-teal','Net Balance',fmtMoney(inc-exp),'Surplus / deficit')+statCard('sc-navy','Transactions',d.transactions.length,'Records');
+    c.innerHTML='';c.appendChild(sg);
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Source</th><th></th></tr></thead><tbody>';
+    if(!d.transactions.length)html+='<tr><td colspan="7"><div class="empty">No transactions.</div></td></tr>';
+    d.transactions.forEach(t=>{
+      html+=`<tr><td>${fmtDate(t.date)}</td><td>${t.type==='Income'?'<span class="tag tag-green">Income</span>':'<span class="tag tag-amber">Expense</span>'}</td><td>${esc(t.category||'-')}</td><td>${esc(t.description)}</td><td style="color:${t.type==='Income'?'var(--good)':'var(--bad)'};font-weight:600">${t.type==='Income'?'+':'−'}${fmtMoney(t.amount)}</td><td><span style="color:var(--muted);font-size:11px">${esc(t.source||'-')}</span></td><td>${t.source==='donation'?'<span style="color:var(--muted);font-size:11px">linked</span>':`<button class="icon-btn del" onclick="delFin(${t.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>`}</td></tr>`;
+    });
+    html+='</tbody></table></div>';
+    c.appendChild(el('div','row-gap')).innerHTML=card('Financial Transactions',html,'<button class="btn btn-primary btn-sm" onclick="addFin()">+ Add Entry</button>');
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+function addFin(){
+  openModal('Add Finance Entry',`
+    <form onsubmit="saveFin(event)">
+      <div class="form-grid">
+        <div class="field"><label>Type *</label><select id="finType" onchange="syncFinCat()"><option>Income</option><option>Expense</option></select></div>
+        <div class="field"><label>Category *</label><select id="finCat"></select></div>
+        <div class="field full"><label>Description *</label><input class="input" id="finDesc" required></div>
+        <div class="field"><label>Amount (₹) *</label><input class="input" type="number" min="0" step="0.01" id="finAmt" required></div>
+        <div class="field"><label>Date *</label><input class="input" type="date" id="finDate" required value="${new Date().toISOString().slice(0,10)}"></div>
+      </div>
+      <div style="display:flex;gap:10px"><button class="btn btn-primary" type="submit">Save</button><button class="btn btn-ghost" type="button" onclick="closeModal()">Cancel</button></div>
+    </form>`);syncFinCat();
+}
+const INC_CATS=['Grant','Donation','Sponsorship','Programs','Membership Fee','Interest','Other'];
+const EXP_CATS=['Salary','Utilities','Supplies','Travel','Programs','Rent','Equipment','Other'];
+function syncFinCat(){
+  const t=val('finType');const sel=document.getElementById('finCat');
+  const cats=t==='Expense'?EXP_CATS:INC_CATS;
+  sel.innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+}
+async function saveFin(e){
+  e.preventDefault();
+  try{
+    await API('/api/ngo/finance',{method:'POST',body:JSON.stringify({type:val('finType'),category:val('finCat'),description:val('finDesc'),amount:Number(val('finAmt')),date:val('finDate')})});
+    closeModal();toast('Entry added','ok');navigate('n_finance');
+  }catch(err){toast(err.error||'Failed','err');}
+}
+async function delFin(id){
+  if(!confirm('Delete this transaction?'))return;
+  try{await API('/api/ngo/finance/'+id,{method:'DELETE'});toast('Deleted','ok');navigate('n_finance');}
+  catch(err){toast(err.error||'Failed','err');}
+}
+
+ROUTES.n_profile = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/ngo/profile');
+    const ngo=d.ngo||{};
+    c.innerHTML=card('NGO Profile',`
+      <form onsubmit="saveNgoProfile(event)">
+        <div class="form-grid">
+          <div class="field"><label>NGO name</label><input class="input" value="${esc(ngo.name||'')}" disabled style="background:#f8fafc"></div>
+          <div class="field"><label>Registration number</label><input class="input" value="${esc(ngo.reg_number||'')}" disabled style="background:#f8fafc"></div>
+          <div class="field"><label>Email</label><input class="input" id="npEmail" value="${esc(ngo.email||'')}"></div>
+          <div class="field"><label>Phone</label><input class="input" id="npPhone" value="${esc(ngo.phone||'')}"></div>
+          <div class="field full"><label>Address</label><input class="input" id="npAddress" value="${esc(ngo.address||'')}"></div>
+          <div class="field full"><label>Description</label><textarea class="input" id="npDesc" rows="2">${esc(ngo.description||'')}</textarea></div>
+          <div class="field full"><label>Mission</label><input class="input" id="npMission" value="${esc(ngo.mission||'')}"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="tag ${ngo.status==='approved'?'tag-green':'tag-amber'}">${esc(ngo.status)}</span>
+          <button class="btn btn-primary" type="submit">Update Profile</button>
+        </div>
+      </form>`);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+async function saveNgoProfile(e){
+  e.preventDefault();
+  try{
+    await API('/api/ngo/profile',{method:'PUT',body:JSON.stringify({email:val('npEmail'),phone:val('npPhone'),address:val('npAddress'),description:val('npDesc'),mission:val('npMission')})});
+    toast('Profile updated','ok');navigate('n_profile');
+  }catch(err){toast(err.error||'Update failed','err');}
+}
+
+ROUTES.n_logs = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/ngo/logs');
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody>';
+    if(!d.logs.length)html+='<tr><td colspan="4"><div class="empty">No activity logged.</div></td></tr>';
+    d.logs.forEach(l=>{html+=`<tr><td>${fmtDateTime(l.created_at)}</td><td>${esc(l.email||l.role||'-')}</td><td><b>${esc(l.action)}</b></td><td style="color:var(--muted);font-size:12px">${esc(l.details||'-')}</td></tr>`;});
+    html+='</tbody></table></div>';
+    c.innerHTML=card('Activity Logs',html);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+
+
+/* ============ SUPER ADMIN PORTAL ============ */
+ROUTES.s_dashboard = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/superadmin/dashboard');
+    const st=d.stats||{};
+    const sg=el('div','grid stat-grid');
+    sg.innerHTML=
+      statCard('sc-navy','Total NGOs',st.ngos_total||0,`${st.ngos_approved||0} approved`) +
+      statCard('sc-amber','Pending Requests',st.pending_requests||0,'Awaiting review') +
+      statCard('sc-teal','Controllers',st.controllers||0,'NGO controller accounts') +
+      statCard('sc-green','Platform Users',(st.volunteers||0)+(st.donors||0),`${st.volunteers||0} volunteers · ${st.donors||0} donors`);
+    c.innerHTML='';c.appendChild(sg);
+    const sg2=el('div','grid stat-grid');
+    sg2.innerHTML=
+      statCard('sc-teal','Donations',st.donations_count||0,fmtMoney(st.donations_total_amount||0)+' verified') +
+      statCard('sc-navy','Approved NGOs',st.ngos_approved||0,'Active organizations') +
+      statCard('sc-amber','Pending NGOs',st.ngos_pending||0,'Awaiting approval') +
+      statCard('sc-green','Volunteers',st.volunteers||0,'Registered');
+    c.appendChild(sg2);
+    let reqHtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>NGO</th><th>Controller</th><th>Submitted</th><th>Action</th></tr></thead><tbody>';
+    if(!d.pending_requests||!d.pending_requests.length)reqHtml+='<tr><td colspan="4"><div class="empty">No pending requests. 🎉</div></td></tr>';
+    d.pending_requests.forEach(r=>{reqHtml+=`<tr><td><b>${esc(r.ngo_name)}</b><br><span style="color:var(--muted);font-size:11px">${esc(r.reg_number)}</span></td><td>${esc(r.controller_name)}<br><span style="color:var(--muted);font-size:11px">${esc(r.controller_email)}</span></td><td>${fmtDate(r.created_at)}</td><td><button class="btn btn-primary btn-sm" onclick="navigate('s_requests')">Review</button></td></tr>`;});
+    reqHtml+='</tbody></table></div>';
+    c.appendChild(el('div','row-gap')).innerHTML=card('Pending NGO Registration Requests',reqHtml,'<button class="btn btn-ghost btn-sm" onclick="navigate(\'s_requests\')">View all</button>');
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+
+ROUTES.s_requests = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/superadmin/registration-requests');
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>NGO</th><th>Reg. No.</th><th>Controller</th><th>Contact</th><th>Status</th><th>Submitted</th><th>Actions</th></tr></thead><tbody>';
+    if(!d.requests.length)html+='<tr><td colspan="7"><div class="empty">No registration requests.</div></td></tr>';
+    d.requests.forEach(r=>{
+      let act='';
+      if(r.status==='pending')act=`<button class="btn btn-primary btn-sm" onclick="reviewReq(${r.id},'approve')">Approve</button> <button class="btn btn-danger btn-sm" onclick="reviewReq(${r.id},'reject')">Reject</button>`;
+      else act=statusTag(r.status);
+      html+=`<tr><td><b>${esc(r.ngo_name)}</b><br><span style="color:var(--muted);font-size:11px">${esc(r.address||'')}</span></td><td>${esc(r.reg_number)}</td><td>${esc(r.controller_name)}<br><span style="color:var(--muted);font-size:11px">${esc(r.controller_email)}</span></td><td>${esc(r.official_email)}<br><span style="color:var(--muted);font-size:11px">${esc(r.phone)}</span></td><td>${statusTag(r.status)}</td><td>${fmtDate(r.created_at)}</td><td>${act}</td></tr>`;
+    });
+    html+='</tbody></table></div>';
+    c.innerHTML=card('NGO Registration Requests',html);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+async function reviewReq(id,action){
+  if(action==='reject'&&!confirm('Reject this NGO registration?'))return;
+  try{
+    const d=await API('/api/superadmin/registration-requests/'+id+'/review',{method:'POST',body:JSON.stringify({action})});
+    toast(d.message,'ok');navigate('s_requests');
+  }catch(err){toast(err.error||'Failed','err');}
+}
+
+ROUTES.s_ngos = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/superadmin/ngos');
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>NGO</th><th>Reg. No.</th><th>Controller</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody>';
+    if(!d.ngos.length)html+='<tr><td colspan="6"><div class="empty">No NGOs registered.</div></td></tr>';
+    d.ngos.forEach(n=>{
+      const isApproved=n.status==='approved';
+      html+=`<tr><td><b>${esc(n.name)}</b><br><span style="color:var(--muted);font-size:11px">${esc(n.address||'')}</span></td><td>${esc(n.reg_number)}</td><td>${esc(n.controller_email||'-')}</td><td>${statusTag(n.status)}</td><td>${fmtDate(n.created_at)}</td><td>${isApproved?`<button class="btn btn-danger btn-sm" onclick="suspendNgo(${n.id})">Suspend</button>`:`<button class="btn btn-primary btn-sm" onclick="suspendNgo(${n.id})">Activate</button>`}</td></tr>`;
+    });
+    html+='</tbody></table></div>';
+    c.innerHTML=card('Registered NGOs',html);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+async function suspendNgo(id){
+  if(!confirm('Change this NGO status?'))return;
+  try{const d=await API('/api/superadmin/ngo/'+id+'/suspend',{method:'POST'});toast(d.message,'ok');navigate('s_ngos');}
+  catch(err){toast(err.error||'Failed','err');}
+}
+
+ROUTES.s_logs = async function(){
+  const c=document.getElementById('content');c.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    const d=await API('/api/superadmin/logs');
+    let html='<div class="table-wrap"><table class="tbl"><thead><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Details</th><th>IP</th></tr></thead><tbody>';
+    if(!d.logs.length)html+='<tr><td colspan="6"><div class="empty">No activity logged.</div></td></tr>';
+    d.logs.forEach(l=>{html+=`<tr><td>${fmtDateTime(l.created_at)}</td><td>${esc(l.email||'-')}</td><td><span style="color:var(--muted);font-size:11px">${esc(l.role||'-')}</span></td><td><b>${esc(l.action)}</b></td><td style="color:var(--muted);font-size:12px">${esc(l.details||'-')}</td><td style="color:var(--muted);font-size:11px">${esc(l.ip||'-')}</td></tr>`;});
+    html+='</tbody></table></div>';
+    c.innerHTML=card('Platform Activity Logs',html);
+  }catch(err){c.innerHTML='<div class="alert alert-err">'+esc(err.error||'Failed to load')+'</div>';}
+};
+
+</script>
+</body>
+</html>

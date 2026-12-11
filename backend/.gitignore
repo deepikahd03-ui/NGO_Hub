@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+ngohub.db
+ngohub.db-wal
+ngohub.db-shm
+*.log
+.env

@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGO Hub — NGO Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   NGO HUB — Design System
+   Primary: Navy  |  Secondary: Teal  |  Background: White / Light Grey
+   ============================================================ */
+:root{
+  --navy:#0a2540;
+  --navy-2:#12365e;
+  --navy-3:#1b4a7a;
+  --teal:#14b8a6;
+  --teal-2:#0d9488;
+  --teal-soft:#e6fbf7;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --good:#16a34a;
+  --warn:#d97706;
+  --bad:#dc2626;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --shadow-sm:0 1px 3px rgba(15,23,42,.08);
+  --font:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  --font-display:'Poppins','Inter',system-ui,sans-serif;
+  --sidebar-w:248px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--navy);margin:0 0 .4em;line-height:1.2}
+a{color:var(--teal-2);text-decoration:none}
+img{max-width:100%;height:auto}
+button{font-family:inherit}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:14px;padding:10px 18px;border-radius:10px;transition:.15s ease;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-2)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{background:#f8fafc;border-color:#cbd5e1}
+.btn-danger{background:#fff;color:var(--bad);border-color:#fecaca}
+.btn-danger:hover{background:#fef2f2}
+.btn-amber{background:var(--warn);color:#fff}
+.btn-amber:hover{background:#d97706}
+.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
+.btn-block{width:100%}
+
+/* ---------- Inputs ---------- */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);transition:.15s}
+.input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+textarea{resize:vertical;min-height:80px}
+.help{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+.landing-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+.landing-nav-inner{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--navy)}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--navy-3));display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:var(--shadow-sm)}
+.brand .logo svg{width:22px;height:22px}
+.brand .teal-dot{color:var(--teal)}
+.landing-links{display:flex;align-items:center;gap:24px;margin-left:auto}
+.landing-links a.lnk{color:var(--navy);font-weight:500;font-size:14.5px}
+.landing-links a.lnk:hover{color:var(--teal-2)}
+.landing-links .auth{display:flex;gap:10px}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;margin-left:auto}
+
+.hero{max-width:1180px;margin:0 auto;padding:64px 20px 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal-2);font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(2rem,4.2vw,3.1rem);letter-spacing:-.5px}
+.hero h1 .grad{background:linear-gradient(90deg,var(--teal-2),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--muted);max-width:540px;margin-bottom:26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.hero-stats .st b{display:block;font-family:var(--font-display);font-size:24px;color:var(--navy)}
+.hero-stats .st span{font-size:13px;color:var(--muted)}
+.hero-art{position:relative}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.hero-card .hc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hero-card .hc-head h4{margin:0;font-size:15px}
+.hero-card .pill{font-size:11px;font-weight:700;color:var(--teal-2);background:var(--teal-soft);padding:3px 8px;border-radius:999px}
+.mini-chart{height:120px;display:flex;align-items:flex-end;gap:8px}
+.mini-chart .bar{flex:1;background:linear-gradient(180deg,var(--teal),var(--teal-2));border-radius:6px 6px 0 0;opacity:.9}
+.hero-floats{display:flex;gap:10px;margin-top:12px}
+.hf{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);padding:10px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.hf .dot{width:8px;height:8px;border-radius:50%}
+
+.section{max-width:1180px;margin:0 auto;padding:56px 20px}
+.section-head{text-align:center;max-width:680px;margin:0 auto 40px}
+.section-head .eyebrow{color:var(--teal-2);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:8px}
+.section-head p{color:var(--muted);font-size:15px}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-text p{color:#475569;font-size:15.5px;margin:0 0 16px}
+.about-points{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.about-points li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#334155}
+.about-points .ic{flex:none;width:26px;height:26px;border-radius:8px;background:var(--teal-soft);color:var(--teal-2);display:grid;place-items:center;font-weight:800;font-size:14px}
+.about-visual{background:linear-gradient(135deg,var(--navy),var(--navy-3));border-radius:20px;padding:30px;color:#fff;box-shadow:var(--shadow)}
+.about-visual h3{color:#fff;margin-top:0}
+.about-visual .metric{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.about-visual .metric:last-child{border:0}
+.about-visual .metric span{color:#cbd5e1;font-size:13.5px}
+.about-visual .metric b{font-family:var(--font-display);font-size:20px}
+
+.mission-band{background:linear-gradient(135deg,var(--navy),var(--navy-3));color:#fff;border-radius:24px;padding:48px;position:relative;overflow:hidden}
+.mission-band:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.35),transparent 70%)}
+.mission-band h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem)}
+.mission-band p{color:#dbe4f0;max-width:680px;font-size:15.5px}
+.mission-band .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.mission-band .mcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px}
+.mission-band .mcard h4{color:#fff;margin:0 0 6px;font-size:15px}
+.mission-band .mcard p{color:#c7d4e6;font-size:13.5px;margin:0}
+
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-sm);transition:.18s}
+.feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cfe9e4}
+.feature-card .fic{width:46px;height:46px;border-radius:12px;background:var(--teal-soft);color:var(--teal-2);display:grid;place-items:center;margin-bottom:14px}
+.feature-card .fic svg{width:24px;height:24px}
+.feature-card h3{font-size:17px;margin-bottom:6px}
+.feature-card p{color:var(--muted);font-size:14px;margin:0}
+
+.contact-band{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-info h3{font-size:20px}
+.contact-info .cirow{display:flex;gap:14px;align-items:flex-start;margin:16px 0}
+.contact-info .cirow .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--teal-soft);color:var(--teal-2);display:grid;place-items:center}
+.contact-info .cirow b{display:block;color:var(--navy);font-size:14px}
+.contact-info .cirow span{color:var(--muted);font-size:13.5px}
+.contact-form .field label{color:var(--navy)}
+.contact-note{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+footer{background:var(--navy);color:#c7d4e6;padding:36px 20px;margin-top:20px}
+footer .finner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
+footer .fbrand{color:#fff;font-family:var(--font-display);font-weight:700}
+footer a{color:#9fd5cf}
+
+/* ============================================================
+   AUTH MODAL
+   ============================================================ */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,37,64,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:430px;box-shadow:var(--shadow);overflow:hidden;animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-head{background:linear-gradient(135deg,var(--navy),var(--navy-3));color:#fff;padding:24px 26px}
+.modal-head .brand{color:#fff}
+.modal-head .brand .logo{background:rgba(255,255,255,.14)}
+.modal-head p{color:#cbd5e1;font-size:13px;margin:8px 0 0}
+.modal-body{padding:24px 26px}
+.modal-tabs{display:flex;background:#f1f5f9;border-radius:10px;padding:4px;margin-bottom:18px}
+.modal-tabs button{flex:1;border:0;background:transparent;padding:8px;font-weight:600;color:var(--muted);border-radius:8px;cursor:pointer;font-size:13.5px}
+.modal-tabs button.active{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.modal-foot{padding:0 26px 24px;text-align:center;font-size:12.5px;color:var(--muted)}
+.modal-close{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.18);border:0;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px}
+
+/* ============================================================
+   APP SHELL (Dashboard)
+   ============================================================ */
+.app{display:flex;min-height:100vh}
+.sidebar{width:var(--sidebar-w);background:var(--navy);color:#cdd8e8;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:60;transition:transform .25s ease}
+.sidebar .sbrand{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--font-display);font-weight:800;font-size:18px;color:#fff}
+.sidebar .sbrand .logo{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.sidebar .sbrand .logo svg{width:20px;height:20px}
+.sidebar .sbrand .teal-dot{color:var(--teal)}
+.snav{padding:14px 12px;flex:1;overflow-y:auto}
+.snav .sgroup{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b84a3;padding:14px 12px 6px}
+.snav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#cdd8e8;font-weight:500;font-size:14px;cursor:pointer;margin-bottom:2px;transition:.12s}
+.snav a svg{width:19px;height:19px;flex:none}
+.snav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.snav a.active{background:linear-gradient(90deg,rgba(20,184,166,.22),rgba(20,184,166,.04));color:#fff;box-shadow:inset 3px 0 0 var(--teal)}
+.snav a.active svg{color:var(--teal)}
+.suser{padding:14px 16px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
+.suser .avatar{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.suser .su-meta{flex:1;min-width:0}
+.suser .su-meta b{display:block;color:#fff;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suser .su-meta span{font-size:12px;color:#8aa0bd}
+
+.main{flex:1;margin-left:var(--sidebar-w);min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:14px}
+.topbar .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:9px;padding:7px 9px;cursor:pointer}
+.topbar h1{font-size:19px;margin:0;flex:1}
+.topbar .tb-search{position:relative;max-width:280px;width:100%}
+.topbar .tb-search input{padding:9px 12px 9px 34px;border-radius:10px}
+.topbar .tb-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.topbar .tb-actions{display:flex;align-items:center;gap:10px}
+.content{padding:24px;flex:1}
+.sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(10,37,64,.4);z-index:55}
+
+/* ---------- Cards / Grids ---------- */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.page-head .ph-left h2{font-size:22px;margin-bottom:4px}
+.page-head .ph-left p{color:var(--muted);font-size:13.5px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px}
+.card-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
+.card-title h3{font-size:16px;margin:0}
+.grid{display:grid;gap:18px}
+.stat-grid{grid-template-columns:repeat(4,1fr)}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.stat-card .sc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.stat-card .sc-ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center}
+.stat-card .sc-ic svg{width:22px;height:22px}
+.sc-teal{background:var(--teal-soft);color:var(--teal-2)}
+.sc-navy{background:#e8eef6;color:var(--navy)}
+.sc-amber{background:#fef3c7;color:#b45309}
+.sc-green{background:#dcfce7;color:#15803d}
+.stat-card .sc-label{font-size:13px;color:var(--muted);font-weight:500}
+.stat-card .sc-val{font-family:var(--font-display);font-size:26px;color:var(--navy);font-weight:700;margin-top:2px}
+.stat-card .sc-trend{font-size:12px;color:var(--good);font-weight:600;margin-top:6px;display:flex;align-items:center;gap:4px}
+
+/* ---------- Tables ---------- */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;min-width:560px}
+table.tbl th{text-align:left;background:#f8fafc;color:var(--navy);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl td{padding:12px 14px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl tbody tr:hover{background:#f8fafc}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.tag-teal{background:var(--teal-soft);color:var(--teal-2)}
+.tag-navy{background:#e8eef6;color:var(--navy)}
+.tag-amber{background:#fef3c7;color:#b45309}
+.tag-green{background:#dcfce7;color:#15803d}
+.tag-grey{background:#f1f5f9;color:#475569}
+.row-actions{display:flex;gap:6px}
+.icon-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--muted);transition:.12s}
+.icon-btn:hover{background:#f8fafc;color:var(--navy)}
+.icon-btn.del:hover{background:#fef2f2;color:var(--bad);border-color:#fecaca}
+.icon-btn svg{width:15px;height:15px}
+
+/* ---------- Badges / empty / alerts ---------- */
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty svg{width:46px;height:46px;color:#cbd5e1;margin-bottom:10px}
+.alert{padding:12px 14px;border-radius:10px;font-size:13.5px;display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.alert-ok{background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+.alert-err{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.alert-info{background:var(--teal-soft);color:var(--teal-2);border:1px solid #b8efe5}
+
+/* ---------- Forms in modal ---------- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form-grid .full{grid-column:1/-1}
+
+/* ---------- Donut / Bar charts ---------- */
+.chart-box{position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.legend .li{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#475569}
+.legend .li .sw{width:11px;height:11px;border-radius:3px}
+
+/* ---------- Section spacing inside content ---------- */
+.row-gap>*+*{margin-top:18px}
+.grid{min-width:0}
+.grid>*{min-width:0}
+.card{min-width:0;overflow:hidden}
+.card .table-wrap{overflow-x:auto}
+
+/* ---------- Sub-tabs (within a module view) ---------- */
+.subtabs{display:flex;gap:6px;background:#f1f5f9;border-radius:12px;padding:5px;margin-bottom:18px;overflow-x:auto;flex-wrap:nowrap}
+.subtabs button{flex:0 0 auto;border:0;background:transparent;padding:9px 16px;font-weight:600;color:var(--muted);border-radius:9px;cursor:pointer;font-size:13.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;transition:.12s}
+.subtabs button:hover{color:var(--navy)}
+.subtabs button.active{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.subtabs button .badge{background:var(--teal);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+
+/* ---------- Filter toolbar ---------- */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.filter-bar .fb-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.filter-bar .fb-field label{font-size:12px;font-weight:600;color:var(--navy)}
+.filter-bar .fb-field .input,.filter-bar .fb-field select{padding:9px 11px;font-size:13.5px;border-radius:10px}
+.filter-bar .fb-search{position:relative;flex:1;min-width:180px}
+.filter-bar .fb-search input{padding-left:34px}
+.filter-bar .fb-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.filter-bar .fb-clear{padding:9px 14px;font-size:13px}
+
+/* ---------- Task / attendance helpers ---------- */
+.progress-wrap{height:8px;background:#eef2f7;border-radius:999px;overflow:hidden;min-width:80px}
+.progress-wrap .pf{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-2));border-radius:999px}
+.timeline{position:relative;padding-left:22px}
+.timeline:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.timeline .tev{position:relative;padding:0 0 16px 6px}
+.timeline .tev:before{content:"";position:absolute;left:-19px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.timeline .tev .tdate{font-size:12px;color:var(--muted)}
+.timeline .tev .tmeta{font-size:13px;color:var(--navy);font-weight:600}
+
+/* ---------- Toast ---------- */
+.toast-wrap{position:fixed;bottom:20px;right:20px;z-index:300;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--navy);color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:10px;animation:slidein .2s ease}
+.toast.ok{background:var(--good)}
+.toast.err{background:var(--bad)}
+@keyframes slidein{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .contact-band{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .grid-3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .landing-links a.lnk{display:none}
+  .nav-toggle{display:block}
+  .landing-links.open a.lnk{display:block}
+  .landing-links{flex-direction:column;align-items:stretch;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;margin-left:0;display:none}
+  .landing-links.open{display:flex}
+  .landing-links.open .auth{margin-top:8px}
+  .mission-band{padding:30px 22px}
+  .mission-band .mcards{grid-template-columns:1fr}
+  .features-grid{grid-template-columns:1fr}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .topbar .menu-btn{display:block}
+  .topbar .tb-search{display:none}
+  .sidebar-backdrop.show{display:block}
+  .content{padding:16px}
+  .form-grid{grid-template-columns:1fr}
+  .page-head{flex-direction:column;align-items:stretch}
+}
+@media (max-width:480px){
+  .stat-grid{grid-template-columns:1fr}
+  .hero-stats{gap:18px}
+}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LANDING PAGE
+     ============================================================ -->
+<div id="landing">
+  <nav class="landing-nav">
+    <div class="landing-nav-inner">
+      <div class="brand">
+        <span class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>
+        </span>
+        NGO<span class="teal-dot"> Hub</span>
+      </div>
+      <div class="landing-links" id="landingLinks">
+        <a class="lnk" href="#about">About</a>
+        <a class="lnk" href="#mission">Mission</a>
+        <a class="lnk" href="#features">Features</a>
+        <a class="lnk" href="#contact">Contact</a>
+        <div class="auth">
+          <button class="btn btn-ghost" onclick="openAuth('login')">Login</button>
+          <button class="btn btn-primary" onclick="openAuth('signup')">Sign Up</button>
+        </div>
+      </div>
+      <button class="nav-toggle" onclick="document.getElementById('landingLinks').classList.toggle('open')">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <span class="hero-eyebrow">● Unified NGO Management Platform</span>
+      <h1>Run your NGO with <span class="grad">clarity &amp; impact</span></h1>
+      <p class="lead">NGO Hub brings donations, inventory, volunteers and finance into one modern dashboard — so your team spends less time on spreadsheets and more time on the mission.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="openAuth('signup')">Get Started Free</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Explore Features</button>
+      </div>
+      <div class="hero-stats">
+        <div class="st"><b>1,200+</b><span>NGOs onboarded</span></div>
+        <div class="st"><b>₹48 Cr+</b><span>Donations tracked</span></div>
+        <div class="st"><b>99.9%</b><span>Uptime SLA</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-card">
+        <div class="hc-head">
+          <h4>Donations Overview</h4>
+          <span class="pill">Live</span>
+        </div>
+        <div class="mini-chart" id="heroChart"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--muted)">
+          <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+        </div>
+      </div>
+      <div class="hero-floats">
+        <div class="hf"><span class="dot" style="background:var(--teal)"></span> New donation received</div>
+        <div class="hf"><span class="dot" style="background:var(--good)"></span> 12 volunteers active</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-head" style="text-align:left;margin:0 0 16px">
+          <span class="eyebrow">About Us</span>
+          <h2>Built for NGOs, by people who care</h2>
+        </div>
+        <p>NGO Hub is a unified management platform purpose-built for non-governmental organisations. We replace fragmented spreadsheets and disconnected tools with a single, secure system that tracks every rupee, every item and every volunteer hour.</p>
+        <p>Our team has worked alongside grassroots organisations, and we understand that transparency and accountability are not optional — they are the foundation of donor trust.</p>
+        <ul class="about-points">
+          <li><span class="ic">✓</span> Secure, role-based access for administrators and staff</li>
+          <li><span class="ic">✓</span> Real-time records for donations, inventory and volunteers</li>
+          <li><span class="ic">✓</span> Built-in financial reporting for audits and board reviews</li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <h3>Why teams choose NGO Hub</h3>
+        <div class="metric"><span>Avg. time saved weekly</span><b>14 hrs</b></div>
+        <div class="metric"><span>Reduction in data errors</span><b>−72%</b></div>
+        <div class="metric"><span>Modules in one login</span><b>5</b></div>
+        <div class="metric"><span>Donor retention uplift</span><b>+31%</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="section" id="mission">
+    <div class="mission-band">
+      <span class="eyebrow" style="color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Our Mission</span>
+      <h2>Empower every NGO to do more good, with less admin.</h2>
+      <p>We exist to remove the operational friction that slows down social impact organisations. By unifying donations, inventory, volunteers and finance into one trustworthy platform, we help NGOs focus on what matters — the communities they serve.</p>
+      <div class="mcards">
+        <div class="mcard"><h4>Transparency</h4><p>Every record is traceable, auditable and exportable — building lasting donor confidence.</p></div>
+        <div class="mcard"><h4>Efficiency</h4><p>Automate the busywork of tracking so your team can redirect energy to programmes.</p></div>
+        <div class="mcard"><h4>Impact</h4><p>Clear data and reports that help you tell your story and grow your support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything your NGO needs, in one place</h2>
+      <p>Five tightly-integrated modules share one database and one design language — add a donation and it instantly reflects in finance and dashboard reports.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Donation Management</h3>
+        <p>Record monetary and goods donations, track donors, and auto-calculate totals with full edit and delete control.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+        <h3>Inventory Tracking</h3>
+        <p>Manage relief supplies and stock levels with category, quantity and low-stock alerts across warehouses.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Volunteer Management</h3>
+        <p>Register volunteers, assign roles and skills, and track availability and contributed hours.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+        <h3>Finance &amp; Reports</h3>
+        <p>Track income and expenses, auto-pull donation revenue, and generate visual financial reports.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></div>
+        <h3>Unified Dashboard</h3>
+        <p>One live overview with stat cards and charts pulling from every module in real time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Secure &amp; Modular</h3>
+        <p>Role-based admin access with a clean, integration-ready architecture for future modules.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-head">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's talk about your NGO</h2>
+      <p>Have a question or want a demo? Reach out and our team will respond within one business day.</p>
+    </div>
+    <div class="contact-band">
+      <div class="contact-info">
+        <h3>Get in touch</h3>
+        <div class="cirow"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><b>Address</b><span>3rd Floor, Impact House, MG Road, Bengaluru 560001, India</span></div></div>
+        <div class="cirow"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><b>Phone</b><span>+91 80 4567 8900</span></div></div>
+        <div class="cirow"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg></span><div><b>Email</b><span>hello@ngohub.org</span></div></div>
+        <div class="cirow"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><b>Hours</b><span>Mon–Sat, 9:00 AM – 6:00 PM IST</span></div></div>
+      </div>
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <div class="form-grid">
+          <div class="field"><label>Full name</label><input class="input" required placeholder="Your name"></div>
+          <div class="field"><label>Email</label><input class="input" type="email" required placeholder="you@email.com"></div>
+          <div class="field full"><label>Subject</label><input class="input" required placeholder="How can we help?"></div>
+          <div class="field full"><label>Message</label><textarea required placeholder="Tell us about your NGO and what you need..."></textarea></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Send Message</button>
+        <p class="contact-note">We respect your privacy. Your details are never shared.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="finner">
+      <div><span class="fbrand">NGO Hub</span> — Unified NGO Management System</div>
+      <div>© 2026 NGO Hub. All rights reserved. &nbsp;|&nbsp; <a href="#" onclick="return false">Privacy</a> &nbsp; <a href="#" onclick="return false">Terms</a></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     AUTH MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeAuth()">×</button>
+    <div class="modal-head">
+      <div class="brand">
+        <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg></span>
+        NGO<span class="teal-dot"> Hub</span>
+      </div>
+      <p id="authSub">Sign in to your admin dashboard</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button id="tabLogin" class="active" onclick="switchAuth('login')">Login</button>
+        <button id="tabSignup" onclick="switchAuth('signup')">Sign Up</button>
+      </div>
+      <div id="alertBox"></div>
+      <!-- LOGIN -->
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <div class="field"><label>Organisation email</label><input class="input" type="email" id="loginEmail" required placeholder="admin@yourngo.org"></div>
+        <div class="field"><label>Password</label><input class="input" type="password" id="loginPass" required placeholder="••••••••"></div>
+        <button class="btn btn-primary btn-block" type="submit">Login to Dashboard</button>
+        <p class="help" style="text-align:center;margin-top:12px">Demo: <b>admin@ngohub.org</b> / <b>admin123</b></p>
+      </form>
+      <!-- SIGNUP -->
+      <form id="signupForm" class="hidden" onsubmit="doSignup(event)">
+        <div class="form-grid">
+          <div class="field"><label>NGO name</label><input class="input" id="suNgo" required placeholder="Your NGO"></div>
+          <div class="field"><label>Admin name</label><input class="input" id="suName" required placeholder="Your name"></div>
+          <div class="field full"><label>Organisation email</label><input class="input" type="email" id="suEmail" required placeholder="admin@yourngo.org"></div>
+          <div class="field"><label>Password</label><input class="input" type="password" id="suPass" required minlength="6" placeholder="Min 6 characters"></div>
+          <div class="field"><label>Confirm password</label><input class="input" type="password" id="suPass2" required minlength="6" placeholder="Re-enter"></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+      </form>
+    </div>
+    <div class="modal-foot">By continuing you agree to NGO Hub's Terms &amp; Privacy Policy.</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     APP SHELL (Admin Dashboard)
+     ============================================================ -->
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sbrand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg></span>
+      NGO<span class="teal-dot"> Hub</span>
+    </div>
+    <nav class="snav" id="snav">
+      <div class="sgroup">Main</div>
+      <a data-view="dashboard" class="active" onclick="navigate('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg> Dashboard</a>
+      <div class="sgroup">Modules</div>
+      <a data-view="donations" onclick="navigate('donations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Donations</a>
+      <a data-view="inventory" onclick="navigate('inventory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Inventory</a>
+      <a data-view="volunteers" onclick="navigate('volunteers')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Volunteers</a>
+      <a data-view="finance" onclick="navigate('finance')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg> Finance &amp; Reports</a>
+      <div class="sgroup">Account</div>
+      <a onclick="logout()" style="color:#fca5a5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> Logout</a>
+    </nav>
+    <div class="suser">
+      <div class="avatar" id="avatar">A</div>
+      <div class="su-meta"><b id="userName">Admin</b><span id="userRole">Administrator</span></div>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sbBackdrop" onclick="closeSidebar()"></div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="openSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="tb-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="input" id="globalSearch" placeholder="Search records..." oninput="onGlobalSearch(this.value)">
+      </div>
+      <div class="tb-actions">
+        <button class="btn btn-ghost btn-sm" onclick="seedDemo()" title="Load sample data">Load Sample Data</button>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- PLACEHOLDER FOR MODULE SCRIPTS (split for clarity) -->
+<script>
+/* ============================================================
+   NGO HUB — Application Logic
+   ------------------------------------------------------------
+   Architecture mapping (integration-ready):
+     - Frontend "views" below  -> React components (src/views/*)
+     - DB.* functions below    -> Flask REST endpoints (/api/<resource>)
+     - localStorage collections -> MongoDB collections (donations,
+       inventory, volunteers, finance, users)
+   ============================================================ */
+'use strict';
+
+/* ---------- Tiny DB layer (localStorage = MongoDB stand-in) ---------- */
+const DB = {
+  get(col){ try{ return JSON.parse(localStorage.getItem('ngohub_'+col)) || []; }catch(e){ return []; } },
+  set(col, arr){ localStorage.setItem('ngohub_'+col, JSON.stringify(arr)); },
+  insert(col, rec){ const a=this.get(col); rec._id='id'+Date.now()+Math.floor(Math.random()*999); rec.createdAt=new Date().toISOString(); a.unshift(rec); this.set(col,a); return rec; },
+  update(col, id, patch){ const a=this.get(col); const i=a.findIndex(x=>x._id===id); if(i>=0){ a[i]={...a[i],...patch,updatedAt:new Date().toISOString()}; this.set(col,a); return a[i]; } return null; },
+  remove(col, id){ const a=this.get(col).filter(x=>x._id!==id); this.set(col,a); },
+  find(col,id){ return this.get(col).find(x=>x._id===id); }
+};
+
+/* ---------- Session ---------- */
+function currentUser(){ try{ return JSON.parse(localStorage.getItem('ngohub_session')); }catch(e){ return null; } }
+function setSession(u){ localStorage.setItem('ngohub_session', JSON.stringify(u)); }
+function clearSession(){ localStorage.removeItem('ngohub_session'); }
+
+/* ---------- Toast ---------- */
+function toast(msg, type){
+  const w=document.getElementById('toastWrap');
+  const t=document.createElement('div'); t.className='toast '+(type||'');
+  t.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>'+msg;
+  w.appendChild(t);
+  setTimeout(()=>{ t.style.opacity=0; t.style.transform='translateX(20px)'; setTimeout(()=>t.remove(),200); }, 2600);
+}
+
+/* ---------- Auth UI ---------- */
+function openAuth(mode){ document.getElementById('authModal').classList.add('show'); switchAuth(mode||'login'); }
+function closeAuth(){ document.getElementById('authModal').classList.remove('show'); }
+function switchAuth(mode){
+  document.getElementById('tabLogin').classList.toggle('active', mode==='login');
+  document.getElementById('tabSignup').classList.toggle('active', mode==='signup');
+  document.getElementById('loginForm').classList.toggle('hidden', mode!=='login');
+  document.getElementById('signupForm').classList.toggle('hidden', mode!=='signup');
+  document.getElementById('authSub').textContent = mode==='login' ? 'Sign in to your admin dashboard' : 'Create your NGO Hub account';
+  document.getElementById('alertBox').innerHTML='';
+}
+function authAlert(msg, type){ document.getElementById('alertBox').innerHTML='<div class="alert alert-'+(type||'err')+'">'+msg+'</div>'; }
+
+function doLogin(e){
+  e.preventDefault();
+  const email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass=document.getElementById('loginPass').value;
+  let users=DB.get('users');
+  // ensure demo admin exists
+  if(!users.find(u=>u.email==='admin@ngohub.org')){
+    DB.insert('users',{ngoName:'NGO Hub Demo',name:'Demo Admin',email:'admin@ngohub.org',password:'admin123',role:'Administrator'});
+    users=DB.get('users');
+  }
+  const u=users.find(x=>x.email===email && x.password===pass);
+  if(!u){ authAlert('Invalid email or password. Try the demo credentials below.','err'); return; }
+  setSession({name:u.name,email:u.email,ngoName:u.ngoName,role:u.role||'Administrator'});
+  closeAuth(); enterApp();
+}
+function doSignup(e){
+  e.preventDefault();
+  const ngoName=document.getElementById('suNgo').value.trim();
+  const name=document.getElementById('suName').value.trim();
+  const email=document.getElementById('suEmail').value.trim().toLowerCase();
+  const pass=document.getElementById('suPass').value;
+  const pass2=document.getElementById('suPass2').value;
+  if(pass!==pass2){ authAlert('Passwords do not match.','err'); return; }
+  if(DB.get('users').some(u=>u.email===email)){ authAlert('An account with this email already exists. Please login.','err'); return; }
+  DB.insert('users',{ngoName,name,email,password:pass,role:'Administrator'});
+  setSession({name,email,ngoName,role:'Administrator'});
+  closeAuth(); enterApp(); toast('Welcome to NGO Hub, '+name+'!','ok');
+}
+function logout(){ clearSession(); document.getElementById('app').classList.add('hidden'); document.getElementById('landing').classList.remove('hidden'); window.scrollTo(0,0); }
+
+/* ---------- App entry ---------- */
+function enterApp(){
+  const u=currentUser(); if(!u) return;
+  document.getElementById('landing').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('userName').textContent=u.name;
+  document.getElementById('avatar').textContent=(u.name||'A').charAt(0).toUpperCase();
+  navigate('dashboard');
+}
+
+/* ---------- Navigation ---------- */
+const VIEWS={dashboard:'Dashboard',donations:'Donations',inventory:'Inventory',volunteers:'Volunteers',finance:'Finance & Reports'};
+let currentView='dashboard';
+let volSubView='overview';       /* sub-tab inside Volunteers module */
+let volFilter={name:'',skill:'',avail:''};   /* per-view filters */
+let finSubView='transactions';   /* sub-tab inside Finance module */
+let finFilter={from:'',to:''};   /* report date range */
+let invSubView='records';        /* sub-tab inside Inventory module */
+let invFilter={name:'',cat:''};  /* per-view filters */
+function navigate(view){
+  currentView=view;
+  document.getElementById('pageTitle').textContent=VIEWS[view];
+  document.querySelectorAll('#snav a[data-view]').forEach(a=>a.classList.toggle('active', a.dataset.view===view));
+  document.getElementById('content').innerHTML='';
+  document.getElementById('content').appendChild(renderView(view));
+  if(view==='dashboard') renderDashboardCharts();
+  if(view==='donations') renderDonationCharts();
+  if(view==='finance') renderFinanceCharts();
+  if(view==='inventory') renderInventoryChart();
+  closeSidebar();
+}
+function renderView(view){
+  if(view==='dashboard') return viewDashboard();
+  if(view==='donations') return viewDonations();
+  if(view==='inventory') return viewInventory();
+  if(view==='volunteers') return viewVolunteers();
+  if(view==='finance') return viewFinance();
+  return el('div','empty','Unknown view');
+}
+
+/* ---------- DOM helper ---------- */
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+
+/* ---------- Sidebar mobile ---------- */
+function openSidebar(){ document.getElementById('sidebar').classList.add('open'); document.getElementById('sbBackdrop').classList.add('show'); }
+function closeSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('sbBackdrop').classList.remove('show'); }
+
+/* ---------- Modal helper (generic CRUD form) ---------- */
+function openModal(title, bodyHTML, opts){
+  opts=opts||{};
+  const ov=document.createElement('div'); ov.className='modal-overlay show';
+  ov.innerHTML='<div class="modal" style="position:relative;max-width:'+(opts.maxWidth||'480px')+'">'+
+    '<button class="modal-close" onclick="this.closest(\'.modal-overlay\').remove()">×</button>'+
+    '<div class="modal-head" style="'+(opts.plainHead?'background:#fff;color:var(--navy);border-bottom:1px solid var(--line)':'')+'">'+
+    (opts.plainHead?'<h3 style="margin:0">'+title+'</h3>':'<h3 style="color:'+(opts.plainHead?'var(--navy)':'#fff')+';margin:0">'+title+'</h3>'+
+    (opts.sub?'<p style="color:'+(opts.plainHead?'var(--muted)':'#cbd5e1')+';margin:6px 0 0">'+opts.sub+'</p>':''))+'</div>'+
+    '<div class="modal-body">'+bodyHTML+'</div></div>';
+  document.body.appendChild(ov);
+  return ov;
+}
+
+/* ---------- Landing interactions ---------- */
+function submitContact(e){ e.preventDefault(); e.target.reset(); toast('Thank you! Our team will contact you soon.','ok'); }
+
+/* hero mini chart */
+function buildHeroChart(){
+  const c=document.getElementById('heroChart'); if(!c) return;
+  c.innerHTML='';
+  [40,62,48,80,70,95].forEach(h=>{ const b=document.createElement('div'); b.className='bar'; b.style.height=h+'%'; c.appendChild(b); });
+}
+
+/* ---------- Global search ---------- */
+let searchQ='';
+function onGlobalSearch(v){ searchQ=v.trim().toLowerCase(); if(currentView) navigate(currentView); }
+
+/* ============================================================
+   VIEW: DASHBOARD
+   ============================================================ */
+function fmtMoney(n){ return '₹'+Number(n||0).toLocaleString('en-IN'); }
+function viewDashboard(){
+  const donations=DB.get('donations');
+  const inventory=DB.get('inventory');
+  const volunteers=DB.get('volunteers');
+  const finance=DB.get('finance');
+  const totalMon=donations.filter(d=>d.dtype==='Monetary').reduce((s,d)=>s+Number(d.amount||0),0);
+  const totalGoods=donations.filter(d=>d.dtype==='Goods').length;
+  const invValue=inventory.reduce((s,i)=>s+Number(i.quantity||0)*Number(i.unitCost||0),0);
+  const activeVol=volunteers.filter(v=>v.status==='Active').length;
+  const exp=finance.filter(f=>f.type==='Expense').reduce((s,f)=>s+Number(f.amount||0),0);
+  const inc=finance.filter(f=>f.type==='Income').reduce((s,f)=>s+Number(f.amount||0),0)+totalMon;
+
+  const wrap=el('div','row-gap');
+  // stat cards
+  const sg=el('div','grid stat-grid');
+  sg.appendChild(statCard('sc-teal','Total Monetary Donations', fmtMoney(totalMon), 'donations','Donations this period'));
+  sg.appendChild(statCard('sc-navy','Inventory Items', inventory.length, 'inventory', 'Stock value '+fmtMoney(invValue)));
+  sg.appendChild(statCard('sc-amber','Active Volunteers', activeVol, 'volunteers', activeVol+' of '+volunteers.length+' registered'));
+  sg.appendChild(statCard('sc-green','Net Balance', fmtMoney(inc-exp), 'finance', 'Income '+fmtMoney(inc)+' · Expenses '+fmtMoney(exp)));
+  wrap.appendChild(sg);
+
+  // charts row
+  const cg=el('div','grid grid-2');
+  cg.appendChild(card('Donations Trend (6 months)', '<div id="dashTrendChart" style="height:240px"></div>'));
+  cg.appendChild(card('Donation Mix', '<div id="dashMixChart" style="height:240px"></div>'));
+  wrap.appendChild(cg);
+
+  // recent donations + quick actions
+  const rg=el('div','grid grid-2');
+  const recent=donations.slice(0,6);
+  let rhtml='<table class="tbl"><thead><tr><th>Donor</th><th>Type</th><th>Amount/Qty</th><th>Date</th></tr></thead><tbody>';
+  if(!recent.length) rhtml+='<tr><td colspan="4"><div class="empty">No donations yet. <a onclick="navigate(\'donations\')">Add one →</a></div></td></tr>';
+  recent.forEach(d=>{ rhtml+='<tr><td><b>'+esc(d.donorName)+'</b></td><td><span class="tag '+(d.dtype==='Monetary'?'tag-teal':'tag-navy')+'">'+d.dtype+'</span></td><td>'+(d.dtype==='Monetary'?fmtMoney(d.amount):esc(d.itemName)+' × '+d.quantity)+'</td><td>'+fmtDate(d.date)+'</td></tr>'; });
+  rhtml+='</tbody></table>';
+  rg.appendChild(card('Recent Donations', rhtml, '<button class="btn btn-ghost btn-sm" onclick="navigate(\'donations\')">View all</button>'));
+  rg.appendChild(card('Quick Actions', quickActionsHTML()));
+  wrap.appendChild(rg);
+  return wrap;
+}
+function statCard(icCls,label,val,view,trend){
+  const icons={
+    donations:'<path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+    inventory:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+    volunteers:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
+    finance:'<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>'
+  };
+  const c=el('div','stat-card');
+  c.innerHTML='<div class="sc-top"><div class="sc-ic '+icCls+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(icons[view]||icons.finance)+'</svg></div></div>'+
+    '<div class="sc-label">'+label+'</div><div class="sc-val">'+val+'</div><div class="sc-trend">'+(trend||'')+'</div>';
+  return c;
+}
+function quickActionsHTML(){
+  return '<div style="display:grid;gap:10px">'+
+    '<button class="btn btn-navy btn-block" onclick="openDonationForm()">+ Add Donation</button>'+
+    '<button class="btn btn-ghost btn-block" onclick="openInventoryForm()">+ Add Inventory Item</button>'+
+    '<button class="btn btn-ghost btn-block" onclick="openVolunteerForm()">+ Register Volunteer</button>'+
+    '<button class="btn btn-ghost btn-block" onclick="openFinanceForm()">+ Record Finance Entry</button>'+
+    '</div>';
+}
+function card(title, inner, right){
+  const c=el('div','card');
+  c.innerHTML='<div class="card-title"><h3>'+title+'</h3>'+(right||'')+'</div>'+inner;
+  return c;
+}
+function renderDashboardCharts(){
+  const donations=DB.get('donations');
+  // trend: last 6 months
+  const months=[]; const now=new Date();
+  for(let i=5;i>=0;i--){ const d=new Date(now.getFullYear(),now.getMonth()-i,1); months.push({key:d.getFullYear()+'-'+d.getMonth(),label:d.toLocaleString('en-IN',{month:'short'})}); }
+  const trend=months.map(m=>{ const sum=donations.filter(x=>x.dtype==='Monetary' && x.date && (new Date(x.date).getFullYear()+'-'+new Date(x.date).getMonth())===m.key).reduce((s,x)=>s+Number(x.amount||0),0); return {label:m.label,val:sum}; });
+  barChart('dashTrendChart', trend, '₹');
+  // mix donut
+  const mon=donations.filter(d=>d.dtype==='Monetary').length;
+  const goods=donations.filter(d=>d.dtype==='Goods').length;
+  donutChart('dashMixChart', [{label:'Monetary',val:mon,color:'#14b8a6'},{label:'Goods',val:goods,color:'#0a2540'}]);
+}
+
+/* ============================================================
+   VIEW: DONATIONS
+   ============================================================ */
+function viewDonations(){
+  const donations=DB.get('donations');
+  const q=searchQ;
+  const filtered=q? donations.filter(d=>(d.donorName+d.email+d.dtype+d.itemName||'').toLowerCase().includes(q)) : donations;
+  const totalMon=donations.filter(d=>d.dtype==='Monetary').reduce((s,d)=>s+Number(d.amount||0),0);
+  const goodsCount=donations.filter(d=>d.dtype==='Goods').length;
+  const monCount=donations.filter(d=>d.dtype==='Monetary').length;
+
+  const wrap=el('div','row-gap');
+  const sg=el('div','grid stat-grid');
+  sg.appendChild(statCard('sc-teal','Total Monetary', fmtMoney(totalMon),'donations', monCount+' donors'));
+  sg.appendChild(statCard('sc-navy','Goods Donations', goodsCount,'inventory', 'Item donations'));
+  sg.appendChild(statCard('sc-green','Total Records', donations.length,'volunteers', 'All-time donations'));
+  wrap.appendChild(sg);
+
+  const cg=el('div','grid grid-2');
+  cg.appendChild(card('Monthly Donation Flow', '<div id="donTrendChart" style="height:220px"></div>'));
+  cg.appendChild(card('Donation Type Split', '<div id="donTypeChart" style="height:220px"></div>'));
+  wrap.appendChild(cg);
+
+  // table
+  let thtml='<div class="table-wrap"><table class="tbl"><thead><tr>'+
+    '<th>Donor</th><th>Contact</th><th>Email</th><th>Type</th><th>Amount / Item</th><th>Date</th><th>Actions</th></tr></thead><tbody>';
+  if(!filtered.length){
+    thtml+='<tr><td colspan="7"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>No donations found. Click "Add Donation" to create your first record.</div></td></tr>';
+  }
+  filtered.forEach(d=>{
+    const amt = d.dtype==='Monetary' ? fmtMoney(d.amount) : esc(d.itemName||'-')+' <span class="tag tag-grey">×'+esc(d.quantity||0)+'</span>';
+    thtml+='<tr><td><b>'+esc(d.donorName)+'</b></td><td>'+esc(d.contact||'-')+'</td><td>'+esc(d.email||'-')+'</td>'+
+      '<td><span class="tag '+(d.dtype==='Monetary'?'tag-teal':'tag-navy')+'">'+d.dtype+'</span></td>'+
+      '<td>'+amt+'</td><td>'+fmtDate(d.date)+'</td>'+
+      '<td><div class="row-actions">'+
+      '<button class="icon-btn" title="Edit" onclick="openDonationForm(\''+d._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>'+
+      '<button class="icon-btn del" title="Delete" onclick="deleteDonation(\''+d._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>'+
+      '</div></td></tr>';
+  });
+  thtml+='</tbody></table></div>';
+  wrap.appendChild(card('All Donations', thtml, '<button class="btn btn-primary btn-sm" onclick="openDonationForm()">+ Add Donation</button>'));
+  return wrap;
+}
+function openDonationForm(id){
+  const d=id?DB.find('donations',id):null;
+  const body='<form onsubmit="saveDonation(event,'+(id?"'"+id+"'":'null')+')" id="donForm">'+
+    '<div class="form-grid">'+
+    '<div class="field"><label>Donor name *</label><input class="input" id="dDonor" required value="'+(d?esc(d.donorName):'')+'" placeholder="Full name"></div>'+
+    '<div class="field"><label>Contact number *</label><input class="input" id="dContact" required value="'+(d?esc(d.contact):'')+'" placeholder="+91 98765 43210"></div>'+
+    '<div class="field full"><label>Email</label><input class="input" type="email" id="dEmail" value="'+(d?esc(d.email):'')+'" placeholder="donor@email.com"></div>'+
+    '<div class="field"><label>Donation date *</label><input class="input" type="date" id="dDate" required value="'+(d?d.date:new Date().toISOString().slice(0,10))+'"></div>'+
+    '<div class="field"><label>Donation type *</label><select id="dType" onchange="toggleDonationFields()"><option value="Monetary"'+(d&&d.dtype==='Monetary'?' selected':'')+'>Monetary</option><option value="Goods"'+(d&&d.dtype==='Goods'?' selected':'')+'>Goods</option></select></div>'+
+    '<div class="field full" id="dMoneyField"><label>Amount (₹) *</label><input class="input" type="number" min="0" step="0.01" id="dAmount" value="'+(d?d.amount:'')+'" placeholder="5000"></div>'+
+    '<div class="field full hidden" id="dGoodsFields"><label>Item name *</label><input class="input" id="dItem" value="'+(d?esc(d.itemName):'')+'" placeholder="Rice sacks"></div>'+
+    '<div class="field full hidden" id="dGoodsQty"><label>Quantity *</label><input class="input" type="number" min="0" id="dQty" value="'+(d?d.quantity:'')+'" placeholder="50"></div>'+
+    '<div class="field full"><label>Notes</label><textarea id="dNotes" placeholder="Optional notes...">'+(d?esc(d.notes||''):'')+'</textarea></div>'+
+    '</div>'+
+    '<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-primary" type="submit">'+(d?'Update':'Save')+' Donation</button>'+
+    '<button class="btn btn-ghost" type="button" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button></div>'+
+    '</form>';
+  const ov=openModal((d?'Edit Donation':'Add Donation'), body, {sub:'Record a monetary or goods donation'});
+  toggleDonationFields();
+  return ov;
+}
+function toggleDonationFields(){
+  const t=document.getElementById('dType').value;
+  document.getElementById('dMoneyField').classList.toggle('hidden', t!=='Monetary');
+  document.getElementById('dGoodsFields').classList.toggle('hidden', t!=='Goods');
+  document.getElementById('dGoodsQty').classList.toggle('hidden', t!=='Goods');
+  if(t==='Monetary'){ document.getElementById('dAmount').required=true; const qi=document.getElementById('dQty'); if(qi)qi.required=false; const ii=document.getElementById('dItem'); if(ii)ii.required=false; }
+  else { document.getElementById('dAmount').required=false; document.getElementById('dItem').required=true; document.getElementById('dQty').required=true; }
+}
+function saveDonation(e,id){
+  e.preventDefault();
+  const rec={ donorName:val('dDonor'), contact:val('dContact'), email:val('dEmail'), date:val('dDate'), dtype:val('dType'), notes:val('dNotes') };
+  if(rec.dtype==='Monetary') rec.amount=Number(val('dAmount')||0); else { rec.itemName=val('dItem'); rec.quantity=Number(val('dQty')||0); }
+  if(id){ DB.update('donations',id,rec); toast('Donation updated','ok'); } else { DB.insert('donations',rec); toast('Donation added successfully','ok'); }
+  document.querySelector('.modal-overlay.show').remove();
+  navigate('donations');
+}
+function deleteDonation(id){
+  if(!confirm('Delete this donation record? This cannot be undone.')) return;
+  DB.remove('donations',id); toast('Donation deleted','ok'); navigate('donations');
+}
+function renderDonationCharts(){
+  const donations=DB.get('donations');
+  const months=[]; const now=new Date();
+  for(let i=5;i>=0;i--){ const d=new Date(now.getFullYear(),now.getMonth()-i,1); months.push({key:d.getFullYear()+'-'+d.getMonth(),label:d.toLocaleString('en-IN',{month:'short'})}); }
+  const trend=months.map(m=>({label:m.label,val:donations.filter(x=>x.dtype==='Monetary' && x.date && (new Date(x.date).getFullYear()+'-'+new Date(x.date).getMonth())===m.key).reduce((s,x)=>s+Number(x.amount||0),0)}));
+  barChart('donTrendChart', trend, '₹');
+  const mon=donations.filter(d=>d.dtype==='Monetary').length, goods=donations.filter(d=>d.dtype==='Goods').length;
+  donutChart('donTypeChart', [{label:'Monetary',val:mon,color:'#14b8a6'},{label:'Goods',val:goods,color:'#0a2540'}]);
+}
+
+/* ============================================================
+   VIEW: INVENTORY
+   ============================================================ */
+/* Shared inventory computation: available = received - distributed */
+function invStats(){
+  const inv=DB.get('inventory');
+  const hist=DB.get('inventoryHistory');
+  const totalItems=inv.length;
+  const totalStock=inv.reduce((s,i)=>s+Number(i.quantity||0),0);
+  const distributed=hist.filter(h=>h.type==='Distributed').reduce((s,h)=>s+Number(h.qty||0),0);
+  const lowStock=inv.filter(i=>Number(i.quantity||0)<=Number(i.reorder||0)).length;
+  const stockVal=inv.reduce((s,i)=>s+Number(i.quantity||0)*Number(i.unitCost||0),0);
+  return { totalItems, totalStock, distributed, lowStock, stockVal };
+}
+function viewInventory(){
+  const wrap=el('div','row-gap');
+  const s=invStats();
+
+  /* ---- Inventory Dashboard stats (live from DB) ---- */
+  const sg=el('div','grid stat-grid');
+  sg.appendChild(statCard('sc-navy','Total Inventory Items', s.totalItems,'inventory','Distinct SKUs'));
+  sg.appendChild(statCard('sc-teal','Total Available Stock', s.totalStock,'inventory','Units across locations'));
+  sg.appendChild(statCard('sc-green','Distributed Items', s.distributed,'inventory','Total units distributed'));
+  sg.appendChild(statCard('sc-amber','Low-Stock Items', s.lowStock,'inventory','At/below reorder level'));
+  wrap.appendChild(sg);
+
+  /* ---- Sub-tabs: Records / Stock Management / History ---- */
+  const tabs=el('div','subtabs');
+  tabs.innerHTML=
+    '<button class="'+(invSubView==='records'?'active':'')+'" onclick="setInvSub(\'records\')">Inventory Records</button>'+
+    '<button class="'+(invSubView==='stock'?'active':'')+'" onclick="setInvSub(\'stock\')">Stock Management</button>'+
+    '<button class="'+(invSubView==='history'?'active':'')+'" onclick="setInvSub(\'history\')">Inventory History</button>';
+  wrap.appendChild(tabs);
+
+  if(invSubView==='records') wrap.appendChild(invRecords());
+  else if(invSubView==='stock') wrap.appendChild(invStockMgmt());
+  else if(invSubView==='history') wrap.appendChild(invHistoryView());
+  return wrap;
+}
+function setInvSub(s){ invSubView=s; navigate('inventory'); }
+
+/* ============================================================
+   INVENTORY RECORDS — table with search + category filter
+   ============================================================ */
+function invRecords(){
+  const inv=DB.get('inventory');
+  const cats=['Food','Clothing','Medical','Stationery','Equipment','Other'];
+  const fname=invFilter.name.toLowerCase(), fcat=invFilter.cat;
+  let filtered=inv;
+  if(fname) filtered=filtered.filter(i=>(i.name+i.location||'').toLowerCase().includes(fname));
+  if(fcat) filtered=filtered.filter(i=>(i.category||'')===fcat);
+
+  const wrap=el('div','row-gap');
+  /* filter bar */
+  const fb=el('div','filter-bar');
+  fb.innerHTML='<div class="fb-field fb-search">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'+
+    '<input class="input" placeholder="Search by item or location..." value="'+esc(invFilter.name)+'" oninput="setInvFilter(\'name\',this.value)"></div>'+
+    '<div class="fb-field"><label>Category</label><select onchange="setInvFilter(\'cat\',this.value)"><option value="">All categories</option>'+
+    cats.map(c=>'<option value="'+c+'"'+(fcat===c?' selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
+    '<button class="btn btn-ghost fb-clear" onclick="clearInvFilters()">Clear</button>';
+  wrap.appendChild(fb);
+
+  let thtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Item</th><th>Category</th><th>Qty</th><th>Reorder</th><th>Location</th><th>Received</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+  if(!filtered.length) thtml+='<tr><td colspan="9"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/></svg>No inventory items match your filters.</div></td></tr>';
+  filtered.forEach(i=>{
+    const low=Number(i.quantity||0)<=Number(i.reorder||0);
+    thtml+='<tr><td><b>'+esc(i.name)+'</b></td><td>'+esc(i.category||'-')+'</td><td>'+(i.quantity||0)+'</td><td>'+(i.reorder||0)+'</td><td>'+esc(i.location||'-')+'</td>'+
+      '<td>'+(i.dateReceived?fmtDate(i.dateReceived):'-')+'</td>'+
+      '<td>'+(i.expiry?fmtDate(i.expiry)+(isExpiringSoon(i.expiry)?' <span class="tag tag-amber" style="margin-left:2px">Soon</span>':''):'<span style="color:var(--muted)">—</span>')+'</td>'+
+      '<td>'+(low?'<span class="tag tag-amber">Low Stock</span>':'<span class="tag tag-green">In Stock</span>')+'</td>'+
+      '<td><div class="row-actions">'+
+      '<button class="icon-btn" title="Edit" onclick="openInventoryForm(\''+i._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>'+
+      '<button class="icon-btn del" title="Delete" onclick="deleteInventory(\''+i._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>'+
+      '</div></td></tr>';
+  });
+  thtml+='</tbody></table></div>';
+  wrap.appendChild(card('Inventory Records <span style="color:var(--muted);font-weight:400;font-size:13px">('+filtered.length+' of '+inv.length+')</span>', thtml, '<button class="btn btn-primary btn-sm" onclick="openInventoryForm()">+ Add Item</button>'));
+  return wrap;
+}
+function setInvFilter(key,val){ invFilter[key]=val; navigate('inventory'); }
+function clearInvFilters(){ invFilter={name:'',cat:''}; navigate('inventory'); }
+function isExpiringSoon(d){ if(!d)return false; const x=new Date(d); const now=new Date(); const days=(x-now)/864e5; return days>=0 && days<=30; }
+
+/* ============================================================
+   STOCK MANAGEMENT — distribute (auto-decrement + guard),
+   restock, low-stock alerts
+   ============================================================ */
+function invStockMgmt(){
+  const inv=DB.get('inventory');
+  const wrap=el('div','row-gap');
+
+  /* low-stock alerts panel */
+  const lowItems=inv.filter(i=>Number(i.quantity||0)<=Number(i.reorder||0));
+  let alertHtml='';
+  if(!lowItems.length){
+    alertHtml='<div class="empty" style="color:var(--good)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:20px;height:20px;vertical-align:middle;margin-right:6px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>All items are above their reorder levels.</div>';
+  }else{
+    alertHtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Item</th><th>Available</th><th>Reorder level</th><th>Shortfall</th><th>Action</th></tr></thead><tbody>';
+    lowItems.forEach(i=>{
+      const short=Number(i.reorder||0)-Number(i.quantity||0);
+      alertHtml+='<tr><td><b>'+esc(i.name)+'</b></td><td style="color:var(--bad);font-weight:600">'+(i.quantity||0)+'</td><td>'+(i.reorder||0)+'</td><td>'+short+'</td>'+
+        '<td><button class="btn btn-ghost btn-sm" onclick="openRestockForm(\''+i._id+'\')">+ Restock</button></td></tr>';
+    });
+    alertHtml+='</tbody></table></div>';
+  }
+  wrap.appendChild(card('Low-Stock Alerts <span style="color:var(--muted);font-weight:400;font-size:13px">('+lowItems.length+')</span>', alertHtml));
+
+  /* stock action table — distribute / restock per item */
+  let thtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Item</th><th>Category</th><th>Available</th><th>Status</th><th>Distribute</th><th>Restock</th></tr></thead><tbody>';
+  if(!inv.length) thtml+='<tr><td colspan="6"><div class="empty">No inventory items. Add items first.</div></td></tr>';
+  inv.forEach(i=>{
+    const low=Number(i.quantity||0)<=Number(i.reorder||0);
+    thtml+='<tr><td><b>'+esc(i.name)+'</b></td><td>'+esc(i.category||'-')+'</td>'+
+      '<td style="font-weight:600">'+(i.quantity||0)+'</td>'+
+      '<td>'+(low?'<span class="tag tag-amber">Low</span>':'<span class="tag tag-green">OK</span>')+'</td>'+
+      '<td><button class="btn btn-amber btn-sm" onclick="openDistributeForm(\''+i._id+'\')" '+(Number(i.quantity||0)<=0?'disabled style="opacity:.4"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> Distribute</button></td>'+
+      '<td><button class="btn btn-ghost btn-sm" onclick="openRestockForm(\''+i._id+'\')">+ Restock</button></td></tr>';
+  });
+  thtml+='</tbody></table></div>';
+  wrap.appendChild(card('Stock Operations', thtml));
+  return wrap;
+}
+
+/* ---- Distribute form: auto-decrement + insufficient-stock guard ---- */
+function openDistributeForm(id){
+  const i=DB.find('inventory',id); if(!i){ toast('Item not found','err'); return; }
+  if(Number(i.quantity||0)<=0){ toast('No stock available to distribute','err'); return; }
+  const body='<form onsubmit="distributeStock(event,\''+id+'\')" id="distForm">'+
+    '<div class="alert alert-info">Distributing <b>'+esc(i.name)+'</b>. Current available stock: <b>'+(i.quantity||0)+'</b> units.</div>'+
+    '<div class="form-grid">'+
+    '<div class="field"><label>Quantity to distribute *</label><input class="input" type="number" min="1" max="'+(i.quantity||0)+'" id="dQty" required placeholder="1" oninput="document.getElementById(\'dLeft\').textContent=Math.max(0,'+(i.quantity||0)+'-(Number(this.value)||0))"></div>'+
+    '<div class="field"><label>Distributed to</label><input class="input" id="dTo" placeholder="e.g. Shelter camp, Family #42"></div>'+
+    '<div class="field full"><label>Notes</label><input class="input" id="dNotes" placeholder="Optional remarks"></div>'+
+    '</div>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:10px;background:#f1f5f9;border-radius:10px">'+
+    '<span style="font-size:13px;color:var(--muted)">Remaining after distribution</span>'+
+    '<b id="dLeft" style="color:var(--teal)">'+(i.quantity||0)+'</b></div>'+
+    '<div style="display:flex;gap:10px;margin-top:10px"><button class="btn btn-amber" type="submit">Confirm Distribution</button>'+
+    '<button class="btn btn-ghost" type="button" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button></div>'+
+    '</form>';
+  openModal('Distribute Stock', body, {sub:'Available quantity will decrease automatically'});
+}
+function distributeStock(e,id){
+  e.preventDefault();
+  const i=DB.find('inventory',id); if(!i)return;
+  const qty=Number(val('dQty')||0);
+  if(qty<1){ toast('Enter a valid quantity','err'); return; }
+  if(qty>Number(i.quantity||0)){ toast('Insufficient stock. Only '+(i.quantity||0)+' available.','err'); return; }
+  /* auto-decrement available stock */
+  DB.update('inventory',id,{ quantity:Number(i.quantity)-qty });
+  /* record in history */
+  DB.insert('inventoryHistory',{ itemId:id, name:i.name, type:'Distributed', qty:qty, to:val('dTo'), notes:val('dNotes'), date:new Date().toISOString().slice(0,10) });
+  document.querySelector('.modal-overlay.show').remove();
+  toast(qty+' units distributed','ok'); navigate('inventory');
+}
+
+/* ---- Restock form: increase available + record received ---- */
+function openRestockForm(id){
+  const i=DB.find('inventory',id);
+  const body='<form onsubmit="restockItem(event,'+(id?"'"+id+"'":'null')+')" id="restockForm">'+
+    (i?'<div class="alert alert-info">Restocking <b>'+esc(i.name)+'</b>. Current stock: <b>'+(i.quantity||0)+'</b> units.</div>':'')+
+    '<div class="form-grid">'+
+    (i?'':'<div class="field full"><label>Item *</label><select id="rItem" required><option value="">— select item —</option>'+DB.get('inventory').map(x=>'<option value="'+x._id+'">'+esc(x.name)+'</option>').join('')+'</select></div>')+
+    '<div class="field"><label>Quantity received *</label><input class="input" type="number" min="1" id="rQty" required placeholder="50"></div>'+
+    '<div class="field"><label>Received from</label><input class="input" id="rFrom" placeholder="e.g. Donor, Supplier"></div>'+
+    '<div class="field full"><label>Notes</label><input class="input" id="rNotes" placeholder="Optional remarks"></div>'+
+    '</div>'+
+    '<div style="display:flex;gap:10px;margin-top:10px"><button class="btn btn-primary" type="submit">Add Stock</button>'+
+    '<button class="btn btn-ghost" type="button" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button></div>'+
+    '</form>';
+  openModal('Restock Item', body, {sub:'Received quantity is added to available stock'});
+}
+function restockItem(e,id){
+  e.preventDefault();
+  const itemId=id||val('rItem'); if(!itemId){ toast('Select an item','err'); return; }
+  const i=DB.find('inventory',itemId); if(!i)return;
+  const qty=Number(val('rQty')||0);
+  if(qty<1){ toast('Enter a valid quantity','err'); return; }
+  DB.update('inventory',itemId,{ quantity:Number(i.quantity)+qty, dateReceived:new Date().toISOString().slice(0,10) });
+  DB.insert('inventoryHistory',{ itemId:itemId, name:i.name, type:'Received', qty:qty, from:val('rFrom'), notes:val('rNotes'), date:new Date().toISOString().slice(0,10) });
+  document.querySelector('.modal-overlay.show').remove();
+  toast(qty+' units added to stock','ok'); navigate('inventory');
+}
+
+/* ============================================================
+   INVENTORY HISTORY — received + distributed transactions
+   ============================================================ */
+function invHistoryView(){
+  const hist=DB.get('inventoryHistory').slice().sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);
+  const wrap=el('div','row-gap');
+  const received=hist.filter(h=>h.type==='Received').reduce((s,h)=>s+Number(h.qty||0),0);
+  const distributed=hist.filter(h=>h.type==='Distributed').reduce((s,h)=>s+Number(h.qty||0),0);
+  /* summary band */
+  const band=el('div','card');
+  band.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;padding:4px 0">'+
+    '<div><div style="font-size:12px;color:var(--muted)">Total transactions</div><b>'+hist.length+'</b></div>'+
+    '<div><div style="font-size:12px;color:var(--muted)">Units received</div><b style="color:var(--good)">+'+received+'</b></div>'+
+    '<div><div style="font-size:12px;color:var(--muted)">Units distributed</div><b style="color:var(--bad)">−'+distributed+'</b></div>'+
+    '<div><div style="font-size:12px;color:var(--muted)">Net movement</div><b style="color:'+(received-distributed>=0?'var(--good)':'var(--bad)')+'">'+(received-distributed)+'</b></div>'+
+    '</div>';
+  wrap.appendChild(band);
+
+  let thtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Item</th><th>Type</th><th>Quantity</th><th>Counterparty</th><th>Notes</th></tr></thead><tbody>';
+  if(!hist.length) thtml+='<tr><td colspan="6"><div class="empty">No stock movements yet. Distribute or restock items to build history.</div></td></tr>';
+  hist.forEach(h=>{
+    const cp = h.type==='Distributed' ? (h.to||'—') : (h.from||'—');
+    thtml+='<tr><td>'+fmtDate(h.date)+'</td><td><b>'+esc(h.name)+'</b></td>'+
+      '<td>'+(h.type==='Received'?'<span class="tag tag-green">Received</span>':'<span class="tag tag-amber">Distributed</span>')+'</td>'+
+      '<td style="font-weight:600;color:'+(h.type==='Received'?'var(--good)':'var(--bad)')+'">'+(h.type==='Received'?'+':'−')+(h.qty||0)+'</td>'+
+      '<td>'+esc(cp)+'</td><td style="color:var(--muted);font-size:12px">'+esc(h.notes||'—')+'</td></tr>';
+  });
+  thtml+='</tbody></table></div>';
+  wrap.appendChild(card('Transaction History', thtml));
+  return wrap;
+}
+
+/* ---------- Add / edit inventory form (enhanced) ---------- */
+function openInventoryForm(id){
+  const i=id?DB.find('inventory',id):null;
+  const today=new Date().toISOString().slice(0,10);
+  const body='<form onsubmit="saveInventory(event,'+(id?"'"+id+"'":'null')+')" id="invForm">'+
+    '<div class="form-grid">'+
+    '<div class="field"><label>Item name *</label><input class="input" id="iName" required value="'+(i?esc(i.name):'')+'" placeholder="Rice (25kg sack)"></div>'+
+    '<div class="field"><label>Item category *</label><select id="iCat" required><option value="Food"'+(i&&i.category==='Food'?' selected':'')+'>Food</option><option value="Clothing"'+(i&&i.category==='Clothing'?' selected':'')+'>Clothing</option><option value="Medical"'+(i&&i.category==='Medical'?' selected':'')+'>Medical</option><option value="Stationery"'+(i&&i.category==='Stationery'?' selected':'')+'>Stationery</option><option value="Equipment"'+(i&&i.category==='Equipment'?' selected':'')+'>Equipment</option><option value="Other"'+(i&&i.category==='Other'?' selected':'')+'>Other</option></select></div>'+
+    '<div class="field"><label>Quantity received *</label><input class="input" type="number" min="0" id="iQty" required value="'+(i?i.quantity:'')+'" placeholder="120"></div>'+
+    '<div class="field"><label>Reorder level *</label><input class="input" type="number" min="0" id="iReorder" required value="'+(i?i.reorder:'20')+'" placeholder="20"></div>'+
+    '<div class="field"><label>Expiry date</label><input class="input" type="date" id="iExpiry" value="'+(i?esc(i.expiry||''):'')+'"></div>'+
+    '<div class="field"><label>Storage location *</label><input class="input" id="iLoc" required value="'+(i?esc(i.location):'')+'" placeholder="Main Store"></div>'+
+    '<div class="field"><label>Date received *</label><input class="input" type="date" id="iDateReceived" required value="'+(i?esc(i.dateReceived||''):'')+'" value2="'+today+'"></div>'+
+    '<div class="field"><label>Unit cost (₹)</label><input class="input" type="number" min="0" step="0.01" id="iCost" value="'+(i?i.unitCost:'')+'" placeholder="1200"></div>'+
+    '</div>'+
+    '<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-primary" type="submit">'+(i?'Update':'Save')+' Item</button>'+
+    '<button class="btn btn-ghost" type="button" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button></div>'+
+    '</form>';
+  /* default dateReceived to today for new items (the value attr above uses i.dateReceived which is empty for new) */
+  openModal((i?'Edit Inventory Item':'Add Inventory Item'), body, {sub:'Track relief supplies, expiry and stock levels'});
+  if(!i){ const dr=document.getElementById('iDateReceived'); if(dr&&!dr.value) dr.value=today; }
+}
+function saveInventory(e,id){
+  e.preventDefault();
+  const rec={ name:val('iName'), category:val('iCat'), quantity:Number(val('iQty')||0), reorder:Number(val('iReorder')||0), expiry:val('iExpiry'), location:val('iLoc'), dateReceived:val('iDateReceived'), unitCost:Number(val('iCost')||0) };
+  if(id){ DB.update('inventory',id,rec); toast('Inventory updated','ok'); }
+  else {
+    DB.insert('inventory',rec);
+    /* record the initial receipt in history */
+    const inserted=DB.get('inventory')[0];
+    DB.insert('inventoryHistory',{ itemId:inserted._id, name:rec.name, type:'Received', qty:rec.quantity, from:'Initial stock', notes:'Added on creation', date:rec.dateReceived||new Date().toISOString().slice(0,10) });
+    toast('Item added to inventory','ok');
+  }
+  document.querySelector('.modal-overlay.show').remove(); navigate('inventory');
+}
+function deleteInventory(id){
+  if(!confirm('Delete this inventory item and its history?'))return;
+  const i=DB.find('inventory',id);
+  DB.remove('inventory',id);
+  /* remove linked history */
+  DB.get('inventoryHistory').filter(h=>h.itemId===id).forEach(h=>DB.remove('inventoryHistory',h._id));
+  toast('Item deleted','ok'); navigate('inventory');
+}
+function renderInventoryChart(){
+  const inv=DB.get('inventory');
+  const cats={}; inv.forEach(i=>cats[i.category]=(cats[i.category]||0)+Number(i.quantity||0));
+  const data=Object.keys(cats).map((k,idx)=>({label:k,val:cats[k],color:['#14b8a6','#0a2540','#0d9488','#1b4a7a','#f59e0b','#16a34a'][idx%6]}));
+  donutChart('invCatChart', data.length?data:[{label:'No items',val:1,color:'#e2e8f0'}]);
+  const top=inv.slice(0,6).map(i=>({label:i.name,val:Number(i.quantity||0)}));
+  barChart('invLevelChart', top.length?top:[{label:'—',val:0}]);
+}
+
+/* ============================================================
+   VIEW: VOLUNTEERS
+   ============================================================ */
+function viewVolunteers(){
+  const wrap=el('div','row-gap');
+  /* ---- Volunteer Dashboard stats ---- */
+  const vols=DB.get('volunteers');
+  const tasks=DB.get('tasks');
+  const active=vols.filter(v=>v.status==='Active').length;
+  const assigned=tasks.filter(t=>t.status!=='Completed').length;
+  const completed=tasks.filter(t=>t.status==='Completed').length;
+  const sg=el('div','grid stat-grid');
+  sg.appendChild(statCard('sc-navy','Total Volunteers', vols.length,'volunteers','Registered'));
+  sg.appendChild(statCard('sc-teal','Active Volunteers', active,'volunteers', active+' of '+vols.length+' available'));
+  sg.appendChild(statCard('sc-amber','Assigned Tasks', assigned,'volunteers','Open & in-progress'));
+  sg.appendChild(statCard('sc-green','Completed Tasks', completed,'volunteers','Finished tasks'));
+  wrap.appendChild(sg);
+
+  /* ---- Sub-tabs: Overview / Tasks / Attendance ---- */
+  const pendingCount=tasks.filter(t=>t.status==='Pending').length;
+  const tabs=el('div','subtabs');
+  tabs.innerHTML=
+    '<button class="'+(volSubView==='overview'?'active':'')+'" onclick="setVolSub(\'overview\')">Overview</button>'+
+    '<button class="'+(volSubView==='tasks'?'active':'')+'" onclick="setVolSub(\'tasks\')">Tasks '+(tasks.length?'<span class="badge">'+tasks.length+'</span>':'')+'</button>'+
+    '<button class="'+(volSubView==='attendance'?'active':'')+'" onclick="setVolSub(\'attendance\')">Attendance</button>';
+  wrap.appendChild(tabs);
+
+  if(volSubView==='overview') wrap.appendChild(volOverview(vols,tasks));
+  else if(volSubView==='tasks') wrap.appendChild(volTasks(tasks,vols));
+  else if(volSubView==='attendance') wrap.appendChild(volAttendance(vols));
+  return wrap;
+}
+function setVolSub(s){ volSubView=s; navigate('volunteers'); }
+
+/* ---------- Helpers ---------- */
+function skillTags(s){ if(!s)return '<span style="color:var(--muted)">—</span>'; return s.split(',').map(x=>'<span class="tag tag-teal" style="margin:0 4px 4px 0">'+esc(x.trim())+'</span>').join(''); }
+function uniqueSkills(vols){ const s=new Set(); vols.forEach(v=>(v.skills||'').split(',').forEach(x=>{const t=x.trim(); if(t)s.add(t);})); return s.size; }
+function allSkills(vols){ const s=new Set(); vols.forEach(v=>(v.skills||'').split(',').forEach(x=>{const t=x.trim(); if(t)s.add(t);})); return Array.from(s).sort(); }
+function availOptions(){ return ['Weekdays','Weekends','Mornings','Evenings','Full-time','Flexible']; }
+function volById(id){ return DB.find('volunteers',id); }
+function volName(id){ const v=volById(id); return v?v.name:'Unassigned'; }
+
+/* ============================================================
+   OVERVIEW — roster with search + skill/availability filters
+   ============================================================ */
+function volOverview(vols,tasks){
+  const skills=allSkills(vols);
+  const avails=availOptions();
+  const fname=volFilter.name.toLowerCase();
+  const fskill=volFilter.skill, favail=volFilter.avail;
+  let filtered=vols;
+  if(fname) filtered=filtered.filter(v=>(v.name||'').toLowerCase().includes(fname));
+  if(fskill) filtered=filtered.filter(v=>(v.skills||'').toLowerCase().split(',').map(s=>s.trim()).includes(fskill));
+  if(favail) filtered=filtered.filter(v=>(v.availability||'')===favail);
+
+  const wrap=el('div','row-gap');
+  /* filter bar */
+  const fb=el('div','filter-bar');
+  let fhtml='<div class="fb-field fb-search">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'+
+    '<input class="input" placeholder="Search by name..." value="'+esc(volFilter.name)+'" oninput="setVolFilter(\'name\',this.value)"></div>';
+  fhtml+='<div class="fb-field"><label>Skills</label><select onchange="setVolFilter(\'skill\',this.value)"><option value="">All skills</option>'+
+    skills.map(s=>'<option value="'+esc(s)+'"'+(fskill===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div>';
+  fhtml+='<div class="fb-field"><label>Availability</label><select onchange="setVolFilter(\'avail\',this.value)"><option value="">Any availability</option>'+
+    avails.map(a=>'<option value="'+a+'"'+(favail===a?' selected':'')+'>'+a+'</option>').join('')+'</select></div>';
+  fhtml+='<button class="btn btn-ghost fb-clear" onclick="clearVolFilters()">Clear</button>';
+  fb.innerHTML=fhtml;
+  wrap.appendChild(fb);
+
+  /* roster table */
+  let thtml='<div class="table-wrap"><table class="tbl"><thead><tr>'+
+    '<th>Volunteer</th><th>Contact</th><th>Role</th><th>Skills</th><th>Availability</th><th>Tasks</th><th>Hours</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+  if(!filtered.length) thtml+='<tr><td colspan="9"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>No volunteers match your filters.</div></td></tr>';
+  filtered.forEach(v=>{
+    const vtasks=tasks.filter(t=>t.volunteerId===v._id);
+    const vdone=vtasks.filter(t=>t.status==='Completed').length;
+    thtml+='<tr><td><div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700">'+(v.name||'V').charAt(0).toUpperCase()+'</span><b>'+esc(v.name)+'</b></div></td>'+
+      '<td>'+esc(v.contact||'-')+'<br><span style="color:var(--muted);font-size:12px">'+esc(v.email||'-')+'</span></td>'+
+      '<td>'+esc(v.role||'-')+'</td><td>'+skillTags(v.skills)+'</td>'+
+      '<td>'+(v.availability?'<span class="tag tag-navy">'+esc(v.availability)+'</span>':'<span style="color:var(--muted)">—</span>')+'</td>'+
+      '<td>'+(vtasks.length?'<b>'+vdone+'</b>/'+vtasks.length:'<span style="color:var(--muted)">0</span>')+'</td>'+
+      '<td>'+(v.hours||0)+'</td>'+
+      '<td><span class="tag '+(v.status==='Active'?'tag-green':v.status==='On Leave'?'tag-amber':'tag-grey')+'">'+esc(v.status||'Active')+'</span></td>'+
+      '<td><div class="row-actions">'+
+      '<button class="icon-btn" title="Edit" onclick="openVolunteerForm(\''+v._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>'+
+      '<button class="icon-btn del" title="Delete" onclick="deleteVolunteer(\''+v._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>'+
+      '</div></td></tr>';
+  });
+  thtml+='</tbody></table></div>';
+  wrap.appendChild(card('Volunteer Roster <span style="color:var(--muted);font-weight:400;font-size:13px">('+filtered.length+' of '+vols.length+')</span>', thtml, '<button class="btn btn-primary btn-sm" onclick="openVolunteerForm()">+ Register Volunteer</button>'));
+  return wrap;
+}
+function setVolFilter(key,val){ volFilter[key]=val; navigate('volunteers'); }
+function clearVolFilters(){ volFilter={name:'',skill:'',avail:''}; navigate('volunteers'); }
+
+/* ---------- Volunteer registration / edit form ---------- */
+function openVolunteerForm(id){
+  const v=id?DB.find('volunteers',id):null;
+  const skillsList=allSkills(DB.get('volunteers'));
+  const body='<form onsubmit="saveVolunteer(event,'+(id?"'"+id+"'":'null')+')" id="volForm">'+
+    '<div class="form-grid">'+
+    '<div class="field"><label>Full name *</label><input class="input" id="vName" required value="'+(v?esc(v.name):'')+'" placeholder="Volunteer name"></div>'+
+    '<div class="field"><label>Contact number *</label><input class="input" id="vContact" required value="'+(v?esc(v.contact):'')+'" placeholder="+91 98765 43210"></div>'+
+    '<div class="field full"><label>Email address</label><input class="input" type="email" id="vEmail" value="'+(v?esc(v.email):'')+'" placeholder="volunteer@email.com"></div>'+
+    '<div class="field"><label>Role *</label><select id="vRole" required><option value="Field Worker"'+(v&&v.role==='Field Worker'?' selected':'')+'>Field Worker</option><option value="Coordinator"'+(v&&v.role==='Coordinator'?' selected':'')+'>Coordinator</option><option value="Medical Volunteer"'+(v&&v.role==='Medical Volunteer'?' selected':'')+'>Medical Volunteer</option><option value="Teacher"'+(v&&v.role==='Teacher'?' selected':'')+'>Teacher</option><option value="Logistics"'+(v&&v.role==='Logistics'?' selected':'')+'>Logistics</option><option value="Fundraiser"'+(v&&v.role==='Fundraiser'?' selected':'')+'>Fundraiser</option><option value="Other"'+(v&&v.role==='Other'?' selected':'')+'>Other</option></select></div>'+
+    '<div class="field"><label>Availability *</label><select id="vAvail" required>'+availOptions().map(a=>'<option value="'+a+'"'+(v&&v.availability===a?' selected':'')+'>'+a+'</option>').join('')+'</select></div>'+
+    '<div class="field full"><label>Skills (comma separated)</label><input class="input" id="vSkills" list="skillList" value="'+(v?esc(v.skills):'')+'" placeholder="First Aid, Teaching, Driving"><datalist id="skillList">'+skillsList.map(s=>'<option value="'+esc(s)+'">').join('')+'</datalist></div>'+
+    '<div class="field"><label>Status</label><select id="vStatus"><option value="Active"'+(v&&v.status==='Active'?' selected':'')+'>Active</option><option value="On Leave"'+(v&&v.status==='On Leave'?' selected':'')+'>On Leave</option><option value="Inactive"'+(v&&v.status==='Inactive'?' selected':'')+'>Inactive</option></select></div>'+
+    '<div class="field"><label>Registration date</label><input class="input" type="date" id="vJoined" value="'+(v?v.joined:new Date().toISOString().slice(0,10))+'"></div>'+
+    '<div class="field"><label>Hours contributed</label><input class="input" type="number" min="0" id="vHours" value="'+(v?v.hours:'0')+'" placeholder="0"></div>'+
+    '</div>'+
+    '<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-primary" type="submit">'+(v?'Update':'Register')+' Volunteer</button>'+
+    '<button class="btn btn-ghost" type="button" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button></div>'+
+    '</form>';
+  openModal((v?'Edit Volunteer':'Register Volunteer'), body, {sub:'Add a volunteer to your roster'});
+}
+function saveVolunteer(e,id){
+  e.preventDefault();
+  const rec={ name:val('vName'), contact:val('vContact'), email:val('vEmail'), role:val('vRole'), availability:val('vAvail'), status:val('vStatus'), skills:val('vSkills'), hours:Number(val('vHours')||0), joined:val('vJoined') };
+  if(id){ DB.update('volunteers',id,rec); toast('Volunteer updated','ok'); } else { DB.insert('volunteers',rec); toast('Volunteer registered','ok'); }
+  document.querySelector('.modal-overlay.show').remove(); navigate('volunteers');
+}
+function deleteVolunteer(id){
+  if(!confirm('Remove this volunteer? Their tasks will be unassigned.'))return;
+  /* unassign their tasks rather than delete them */
+  DB.get('tasks').filter(t=>t.volunteerId===id).forEach(t=>DB.update('tasks',t._id,{volunteerId:''}));
+  DB.remove('volunteers',id); toast('Volunteer removed','ok'); navigate('volunteers');
+}
+
+/* ============================================================
+   TASKS — create / assign / status workflow
+   ============================================================ */
+function volTasks(tasks,vols){
+  const wrap=el('div','row-gap');
+  /* task summary chips */
+  const pend=tasks.filter(t=>t.status==='Pending').length;
+  const prog=tasks.filter(t=>t.status==='In Progress').length;
+  const done=tasks.filter(t=>t.status==='Completed').length;
+  const chips=el('div','filter-bar');
+  chips.innerHTML=
+    '<span class="tag tag-grey">Pending '+pend+'</span>'+
+    '<span class="tag tag-amber">In Progress '+prog+'</span>'+
+    '<span class="tag tag-green">Completed '+done+'</span>'+
+    '<button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="openTaskForm()">+ Create Task</button>';
+  wrap.appendChild(chips);
+
+  let thtml='<div class="table-wrap"><table class="tbl"><thead><tr>'+
+    '<th>Task</th><th>Assigned to</th><th>Deadline</th><th>Progress</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+  if(!tasks.length) thtml+='<tr><td colspan="6"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>No tasks yet. Click "Create Task" to assign work to a volunteer.</div></td></tr>';
+  tasks.forEach(t=>{
+    thtml+='<tr><td><b>'+esc(t.title)+'</b>'+(t.description?'<br><span style="color:var(--muted);font-size:12px">'+esc(t.description)+'</span>':'')+'</td>'+
+      '<td>'+(t.volunteerId?'<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px">'+volName(t.volunteerId).charAt(0).toUpperCase()+'</span>'+esc(volName(t.volunteerId))+'</span>':'<span class="tag tag-grey">Unassigned</span>')+'</td>'+
+      '<td>'+fmtDate(t.deadline)+(isOverdue(t)?' <span class="tag tag-amber" style="margin-left:4px">Overdue</span>':'')+'</td>'+
+      '<td>'+taskProgress(t)+'</td>'+
+      '<td>'+taskStatusTag(t.status)+'</td>'+
+      '<td><div class="row-actions">'+
+      '<button class="icon-btn" title="Advance status" onclick="advanceTask(\''+t._id+'\')" '+(t.status==='Completed'?'disabled style="opacity:.4"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>'+
+      '<button class="icon-btn" title="Edit" onclick="openTaskForm(\''+t._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>'+
+      '<button class="icon-btn del" title="Delete" onclick="deleteTask(\''+t._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>'+
+      '</div></td></tr>';
+  });
+  thtml+='</tbody></table></div>';
+  wrap.appendChild(card('Volunteer Tasks', thtml));
+  return wrap;
+}
+function taskStatusTag(s){
+  if(s==='Pending') return '<span class="tag tag-grey">Pending</span>';
+  if(s==='In Progress') return '<span class="tag tag-amber">In Progress</span>';
+  return '<span class="tag tag-green">Completed</span>';
+}
+function taskProgress(t){
+  const pct = t.status==='Completed'?100 : t.status==='In Progress'?60 : 10;
+  return '<div style="display:flex;align-items:center;gap:8px"><div class="progress-wrap"><div class="pf" style="width:'+pct+'%"></div></div><span style="font-size:12px;color:var(--muted);min-width:30px">'+pct+'%</span></div>';
+}
+function isOverdue(t){ if(t.status==='Completed'||!t.deadline) return false; return new Date(t.deadline) < new Date(new Date().toDateString()); }
+function openTaskForm(id){
+  const t=id?DB.find('tasks',id):null;
+  const vols=DB.get('volunteers');
+  const body='<form onsubmit="saveTask(event,'+(id?"'"+id+"'":'null')+')" id="taskForm">'+
+    '<div class="form-grid">'+
+    '<div class="field full"><label>Task title *</label><input class="input" id="tTitle" required value="'+(t?esc(t.title):'')+'" placeholder="e.g. Distribute relief kits"></div>'+
+    '<div class="field full"><label>Description</label><textarea id="tDesc" placeholder="Task details, location, instructions...">'+(t?esc(t.description||''):'')+'</textarea></div>'+
+    '<div class="field"><label>Assign to</label><select id="tVol"><option value="">— Unassigned —</option>'+vols.map(v=>'<option value="'+v._id+'"'+(t&&t.volunteerId===v._id?' selected':'')+'>'+esc(v.name)+' ('+esc(v.role||'Volunteer')+')</option>').join('')+'</select></div>'+
+    '<div class="field"><label>Deadline *</label><input class="input" type="date" id="tDeadline" required value="'+(t?t.deadline:new Date(Date.now()+7*864e5).toISOString().slice(0,10))+'"></div>'+
+    '<div class="field full"><label>Status</label><select id="tStatus">'+
+    '<option value="Pending"'+(t&&t.status==='Pending'?' selected':'')+'>Pending</option>'+
+    '<option value="In Progress"'+(t&&t.status==='In Progress'?' selected':'')+'>In Progress</option>'+
+    '<option value="Completed"'+(t&&t.status==='Completed'?' selected':'')+'>Completed</option>'+
+    '</select></div>'+
+    '</div>'+
+    '<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-primary" type="submit">'+(t?'Update':'Create')+' Task</button>'+
+    '<button class="btn btn-ghost" type="button" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button></div>'+
+    '</form>';
+  openModal((t?'Edit Task':'Create Task'), body, {sub:'Assign a task to a registered volunteer'});
+}
+function saveTask(e,id){
+  e.preventDefault();
+  const rec={ title:val('tTitle'), description:val('tDesc'), volunteerId:val('tVol'), deadline:val('tDeadline'), status:val('tStatus') };
+  if(id){ DB.update('tasks',id,rec); toast('Task updated','ok'); } else { DB.insert('tasks',rec); toast('Task created','ok'); }
+  document.querySelector('.modal-overlay.show').remove(); navigate('volunteers');
+}
+function advanceTask(id){
+  const t=DB.find('tasks',id); if(!t) return;
+  const next = t.status==='Pending'?'In Progress' : t.status==='In Progress'?'Completed':'Completed';
+  DB.update('tasks',id,{status:next}); toast('Task → '+next,'ok'); navigate('volunteers');
+}
+function deleteTask(id){ if(!confirm('Delete this task?'))return; DB.remove('tasks',id); toast('Task deleted','ok'); navigate('volunteers'); }
+
+/* ============================================================
+   ATTENDANCE — record + participation history
+   ============================================================ */
+function volAttendance(vols){
+  const att=DB.get('attendance');
+  const wrap=el('div','row-gap');
+  /* quick record form + summary */
+  const today=new Date().toISOString().slice(0,10);
+  const presentToday=att.filter(a=>a.date===today && a.status==='Present').length;
+  const totalToday=vols.length;
+  const presentPct=totalToday?Math.round(presentToday/totalToday*100):0;
+
+  const cg=el('div','grid grid-2');
+  /* record attendance card */
+  let formHtml='<div class="alert alert-info">Pick a date, mark each volunteer, and save to log attendance.</div>'+
+    '<div class="form-grid">'+
+    '<div class="field"><label>Date *</label><input class="input" type="date" id="attDate" value="'+today+'"></div>'+
+    '<div class="field"><label>Activity / event</label><input class="input" id="attActivity" placeholder="e.g. Sunday food drive"></div>'+
+    '</div>';
+  if(!vols.length){
+    formHtml+='<div class="empty">No volunteers to mark. Register volunteers first.</div>';
+  }else{
+    formHtml+='<div class="table-wrap" style="margin-top:8px"><table class="tbl"><thead><tr><th>Volunteer</th><th>Status</th></tr></thead><tbody>';
+    vols.forEach(v=>{
+      const last=att.filter(a=>a.volunteerId===v._id).sort((a,b)=>a.date<b.date?1:-1)[0];
+      formHtml+='<tr><td><div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px">'+(v.name||'V').charAt(0).toUpperCase()+'</span><div><b>'+esc(v.name)+'</b><br><span style="color:var(--muted);font-size:12px">'+esc(v.availability||'')+'</span></div></div></td>'+
+        '<td><select id="att_'+v._id+'"><option value="Present">Present</option><option value="Absent">Absent</option><option value="Late">Late</option><option value="Excused">Excused</option></select></td></tr>';
+    });
+    formHtml+='</tbody></table></div>';
+  }
+  formHtml+='<div style="display:flex;gap:10px;margin-top:12px"><button class="btn btn-primary" onclick="saveAttendance()">Save Attendance</button>'+
+    '<button class="btn btn-ghost" onclick="markAllPresent()">Mark All Present</button></div>';
+  cg.appendChild(card('Record Attendance', formHtml));
+
+  /* today summary card */
+  let sumHtml='<div style="text-align:center;padding:8px 0 14px">'+
+    '<div style="font-family:var(--font-display);font-size:42px;color:var(--navy);font-weight:700">'+presentPct+'%</div>'+
+    '<div style="color:var(--muted);font-size:13px">Present today ('+presentToday+' of '+totalToday+')</div></div>'+
+    '<div class="progress-wrap" style="height:12px;margin-bottom:14px"><div class="pf" style="width:'+presentPct+'%"></div></div>'+
+    '<div style="display:grid;gap:10px">'+
+    '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>Total records</span><b>'+att.length+'</b></div>'+
+    '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>Present (all-time)</span><b style="color:var(--good)">'+att.filter(a=>a.status==='Present').length+'</b></div>'+
+    '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>Absent (all-time)</span><b style="color:var(--bad)">'+att.filter(a=>a.status==='Absent').length+'</b></div>'+
+    '<div style="display:flex;justify-content:space-between;padding:8px 0"><span>Late (all-time)</span><b style="color:var(--warn)">'+att.filter(a=>a.status==='Late').length+'</b></div>'+
+    '</div>';
+  cg.appendChild(card('Attendance Summary', sumHtml));
+  wrap.appendChild(cg);
+
+  /* participation history */
+  const sortedAtt=att.slice().sort((a,b)=>a.date<b.date?1:-1);
+  let histHtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Volunteer</th><th>Activity</th><th>Status</th><th>Hours</th><th>Actions</th></tr></thead><tbody>';
+  if(!sortedAtt.length) histHtml+='<tr><td colspan="6"><div class="empty">No attendance records yet.</div></td></tr>';
+  sortedAtt.forEach(a=>{
+    histHtml+='<tr><td>'+fmtDate(a.date)+'</td><td>'+esc(volName(a.volunteerId))+'</td><td>'+esc(a.activity||'—')+'</td>'+
+      '<td>'+attStatusTag(a.status)+'</td><td>'+(a.hours||0)+'</td>'+
+      '<td><button class="icon-btn del" onclick="deleteAttendance(\''+a._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td></tr>';
+  });
+  histHtml+='</tbody></table></div>';
+  wrap.appendChild(card('Participation History', histHtml));
+  return wrap;
+}
+function attStatusTag(s){
+  if(s==='Present') return '<span class="tag tag-green">Present</span>';
+  if(s==='Late') return '<span class="tag tag-amber">Late</span>';
+  if(s==='Excused') return '<span class="tag tag-navy">Excused</span>';
+  return '<span class="tag tag-grey">Absent</span>';
+}
+function markAllPresent(){ DB.get('volunteers').forEach(v=>{ const e=document.getElementById('att_'+v._id); if(e)e.value='Present'; }); }
+function saveAttendance(){
+  const date=val('attDate'); const activity=val('attActivity');
+  if(!date){ toast('Please pick a date','err'); return; }
+  const vols=DB.get('volunteers');
+  let added=0;
+  vols.forEach(v=>{
+    const sel=document.getElementById('att_'+v._id); if(!sel) return;
+    const status=sel.value;
+    const hours = status==='Present'?8 : status==='Late'?6 : 0;
+    DB.insert('attendance',{ volunteerId:v._id, date:date, activity:activity, status:status, hours:hours });
+    added++;
+  });
+  toast('Attendance saved for '+added+' volunteers','ok'); navigate('volunteers');
+}
+function deleteAttendance(id){ if(!confirm('Delete this attendance record?'))return; DB.remove('attendance',id); toast('Record deleted','ok'); navigate('volunteers'); }
+
+
+/* ============================================================
+   VIEW: FINANCE & REPORTS
+   ============================================================ */
+/* Shared financial computation — income includes auto-synced monetary donations */
+function finTotals(){
+  const fin=DB.get('finance'); const donations=DB.get('donations');
+  const totalMon=donations.filter(d=>d.dtype==='Monetary').reduce((s,d)=>s+Number(d.amount||0),0);
+  const inc=fin.filter(f=>f.type==='Income').reduce((s,f)=>s+Number(f.amount||0),0)+totalMon;
+  const exp=fin.filter(f=>f.type==='Expense').reduce((s,f)=>s+Number(f.amount||0),0);
+  return { income:inc, expense:exp, balance:inc-exp, donationIncome:totalMon, otherIncome:inc-totalMon, records:fin.length };
+}
+function viewFinance(){
+  const wrap=el('div','row-gap');
+  const t=finTotals();
+
+  /* ---- Financial dashboard totals (live from DB) ---- */
+  const sg=el('div','grid stat-grid');
+  sg.appendChild(statCard('sc-green','Total Income', fmtMoney(t.income),'finance','₹ donations '+fmtMoney(t.donationIncome)));
+  sg.appendChild(statCard('sc-amber','Total Expenditure', fmtMoney(t.expense),'finance', DB.get('finance').filter(f=>f.type==='Expense').length+' expense entries'));
+  sg.appendChild(statCard('sc-teal','Available Balance', fmtMoney(t.balance),'finance', t.balance>=0?'Surplus':'Deficit'));
+  sg.appendChild(statCard('sc-navy','Records', t.records,'finance','Manual finance entries'));
+  wrap.appendChild(sg);
+
+  /* ---- Sub-tabs: Transactions / Reports & Analytics ---- */
+  const tabs=el('div','subtabs');
+  tabs.innerHTML=
+    '<button class="'+(finSubView==='transactions'?'active':'')+'" onclick="setFinSub(\'transactions\')">Financial Management</button>'+
+    '<button class="'+(finSubView==='reports'?'active':'')+'" onclick="setFinSub(\'reports\')">Reports & Analytics</button>';
+  wrap.appendChild(tabs);
+
+  if(finSubView==='transactions') wrap.appendChild(finTransactions(t));
+  else wrap.appendChild(finReports(t));
+  return wrap;
+}
+function setFinSub(s){ finSubView=s; navigate('finance'); }
+
+/* ============================================================
+   FINANCIAL MANAGEMENT — income & expenditure sections + ledger
+   ============================================================ */
+function finTransactions(t){
+  const wrap=el('div','row-gap');
+  const fin=DB.get('finance').slice().sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);
+  const q=searchQ;
+  const filtered=q? fin.filter(f=>(f.description+f.category+f.type||'').toLowerCase().includes(q)) : fin;
+
+  /* two-column: income management + expenditure management */
+  const cg=el('div','grid grid-2');
+  /* ---- Income management ---- */
+  const incomes=fin.filter(f=>f.type==='Income');
+  let incHtml='<div style="display:grid;gap:10px">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--muted);font-size:13px">Income sources recorded</span><b style="color:var(--good)">'+incomes.length+'</b></div>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)"><span>Total (manual)</span><b>'+fmtMoney(t.otherIncome)+'</b></div>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)"><span>Donation income (auto)</span><b>'+fmtMoney(t.donationIncome)+'</b></div>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:16px"><b>Total income</b><b style="color:var(--good)">'+fmtMoney(t.income)+'</b></div>'+
+    '<button class="btn btn-primary btn-block" style="margin-top:4px" onclick="openFinanceForm(null,\'Income\')">+ Record Income</button>'+
+    '</div>';
+  cg.appendChild(card('Income Management', incHtml));
+
+  /* ---- Expenditure management ---- */
+  const expenses=fin.filter(f=>f.type==='Expense');
+  let expHtml='<div style="display:grid;gap:10px">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--muted);font-size:13px">Expense entries recorded</span><b style="color:var(--bad)">'+expenses.length+'</b></div>';
+  /* expense breakdown by category */
+  const cats={}; expenses.forEach(f=>cats[f.category]=(cats[f.category]||0)+Number(f.amount||0));
+  const catRows=Object.keys(cats).sort((a,b)=>cats[b]-cats[a]);
+  if(catRows.length){
+    expHtml+='<div style="border-top:1px solid var(--line);padding-top:10px"><div style="font-size:12px;color:var(--muted);margin-bottom:6px">EXPENDITURE BY CATEGORY</div>';
+    catRows.forEach(c=>{ expHtml+='<div style="display:flex;justify-content:space-between;padding:5px 0"><span>'+esc(c)+'</span><b style="color:var(--bad)">−'+fmtMoney(cats[c])+'</b></div>'; });
+    expHtml+='</div>';
+  }
+  expHtml+='<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:16px"><b>Total expenditure</b><b style="color:var(--bad)">−'+fmtMoney(t.expense)+'</b></div>'+
+    '<button class="btn btn-amber btn-block" style="margin-top:4px" onclick="openFinanceForm(null,\'Expense\')">+ Record Expense</button>'+
+    '</div>';
+  cg.appendChild(card('Expenditure Management', expHtml));
+  wrap.appendChild(cg);
+
+  /* ---- Available balance summary band ---- */
+  const balColor=t.balance>=0?'var(--good)':'var(--bad)';
+  const balBand=el('div','card');
+  balBand.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:4px 0">'+
+    '<div><div style="font-size:13px;color:var(--muted)">Available Balance (Income − Expenditure)</div>'+
+    '<div style="font-family:var(--font-display);font-size:28px;font-weight:700;color:'+balColor+'">'+fmtMoney(t.balance)+'</div></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+    '<button class="btn btn-ghost btn-sm" onclick="exportFinanceCSV()">⬇ CSV</button>'+
+    '<button class="btn btn-ghost btn-sm" onclick="exportFinancePDF()">⬇ PDF Report</button>'+
+    '</div></div>';
+  wrap.appendChild(balBand);
+
+  /* ---- Full transactions ledger ---- */
+  let thtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead><tbody>';
+  if(!filtered.length) thtml+='<tr><td colspan="6"><div class="empty">No finance entries yet. Income from monetary donations is auto-included.</div></td></tr>';
+  filtered.forEach(f=>{
+    thtml+='<tr><td>'+fmtDate(f.date)+'</td><td><b>'+esc(f.description)+'</b></td><td>'+esc(f.category||'-')+'</td>'+
+      '<td><span class="tag '+(f.type==='Income'?'tag-green':'tag-amber')+'">'+f.type+'</span></td>'+
+      '<td style="color:'+(f.type==='Income'?'var(--good)':'var(--bad)')+';font-weight:600">'+(f.type==='Income'?'+':'−')+fmtMoney(f.amount)+'</td>'+
+      '<td><div class="row-actions">'+
+      '<button class="icon-btn" title="Edit" onclick="openFinanceForm(\''+f._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>'+
+      '<button class="icon-btn del" title="Delete" onclick="deleteFinance(\''+f._id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>'+
+      '</div></td></tr>';
+  });
+  thtml+='</tbody></table></div>';
+  wrap.appendChild(card('Financial Transactions <span style="color:var(--muted);font-weight:400;font-size:13px">('+filtered.length+')</span>', thtml, '<button class="btn btn-primary btn-sm" onclick="openFinanceForm()">+ Add Entry</button>'));
+  return wrap;
+}
+
+/* ============================================================
+   REPORTS & ANALYTICS — monthly summary, charts, donation
+   summary, transaction history with date filter, downloads
+   ============================================================ */
+function finReports(t){
+  const wrap=el('div','row-gap');
+  const fin=DB.get('finance');
+  const donations=DB.get('donations');
+
+  /* date filter bar */
+  const fb=el('div','filter-bar');
+  fb.innerHTML=
+    '<div class="fb-field"><label>From date</label><input class="input" type="date" id="finFrom" value="'+finFilter.from+'" onchange="setFinFilter(\'from\',this.value)"></div>'+
+    '<div class="fb-field"><label>To date</label><input class="input" type="date" id="finTo" value="'+finFilter.to+'" onchange="setFinFilter(\'to\',this.value)"></div>'+
+    '<div class="fb-field"><label>&nbsp;</label><button class="btn btn-ghost fb-clear" onclick="clearFinFilters()">Clear dates</button></div>'+
+    '<div class="fb-field" style="margin-left:auto"><label>&nbsp;</label>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+    '<button class="btn btn-ghost btn-sm" onclick="exportFinanceCSV()">⬇ CSV</button>'+
+    '<button class="btn btn-primary btn-sm" onclick="exportFinancePDF()">⬇ PDF Report</button>'+
+    '</div></div>';
+  wrap.appendChild(fb);
+
+  /* date-filtered transactions for the history table */
+  const fromD=finFilter.from?new Date(finFilter.from):null;
+  const toD=finFilter.to?new Date(finFilter.to+'T23:59:59'):null;
+  const inRange=d=>{ if(!d)return false; const x=new Date(d); if(fromD&&x<fromD)return false; if(toD&&x>toD)return false; return true; };
+  const fFin=fin.filter(f=>inRange(f.date));
+  const fDon=donations.filter(d=>inRange(d.date));
+  const fMon=fDon.filter(d=>d.dtype==='Monetary').reduce((s,d)=>s+Number(d.amount||0),0);
+  const fInc=fFin.filter(f=>f.type==='Income').reduce((s,f)=>s+Number(f.amount||0),0)+fMon;
+  const fExp=fFin.filter(f=>f.type==='Expense').reduce((s,f)=>s+Number(f.amount||0),0);
+
+  /* filtered summary band */
+  const rangeLabel = finRangeLabel(' – ');
+  const band=el('div','card');
+  band.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;padding:4px 0">'+
+    '<div><div style="font-size:12px;color:var(--muted)">Period</div><b>'+rangeLabel+'</b></div>'+
+    '<div><div style="font-size:12px;color:var(--muted)">Income</div><b style="color:var(--good)">'+fmtMoney(fInc)+'</b></div>'+
+    '<div><div style="font-size:12px;color:var(--muted)">Expenditure</div><b style="color:var(--bad)">−'+fmtMoney(fExp)+'</b></div>'+
+    '<div><div style="font-size:12px;color:var(--muted)">Net</div><b style="'+(fInc-fExp>=0?'color:var(--good)':'color:var(--bad)')+'">'+fmtMoney(fInc-fExp)+'</b></div>'+
+    '</div>';
+  wrap.appendChild(band);
+
+  /* charts: income vs expense (filtered) + expense breakdown (all) */
+  const cg=el('div','grid grid-2');
+  cg.appendChild(card('Income vs Expenditure', '<div id="finBarChart" style="height:240px"></div>'));
+  cg.appendChild(card('Expense Breakdown', '<div id="finDonutChart" style="height:240px"></div>'));
+  wrap.appendChild(cg);
+
+  /* monthly financial summaries table */
+  const months=finMonthly(fFin,fDon);
+  let mhtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Month</th><th>Income</th><th>Expenditure</th><th>Net</th></tr></thead><tbody>';
+  if(!months.length) mhtml+='<tr><td colspan="4"><div class="empty">No transactions in this period.</div></td></tr>';
+  months.forEach(m=>{
+    mhtml+='<tr><td><b>'+esc(m.label)+'</b></td><td style="color:var(--good)">+'+fmtMoney(m.income)+'</td><td style="color:var(--bad)">−'+fmtMoney(m.expense)+'</td><td style="font-weight:600;color:'+(m.net>=0?'var(--good)':'var(--bad)')+'">'+fmtMoney(m.net)+'</td></tr>';
+  });
+  mhtml+='</tbody></table></div>';
+  wrap.appendChild(card('Monthly Financial Summaries', mhtml));
+
+  /* donation summary card */
+  const donMon=donations.filter(d=>d.dtype==='Monetary');
+  const donGoods=donations.filter(d=>d.dtype==='Goods');
+  const donGoodsQty=donGoods.reduce((s,d)=>s+Number(d.quantity||0),0);
+  const topDonors=donMon.slice().sort((a,b)=>Number(b.amount||0)-Number(a.amount||0)).slice(0,5);
+  let dhtml='<div style="display:grid;gap:12px">'+
+    '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>Monetary donations</span><b>'+donMon.length+' ('+fmtMoney(t.donationIncome)+')</b></div>'+
+    '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>Goods donations</span><b>'+donGoods.length+' ('+donGoodsQty+' items)</b></div>'+
+    '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>Avg. monetary donation</span><b>'+(donMon.length?fmtMoney(t.donationIncome/donMon.length):'—')+'</b></div>'+
+    '<div style="font-size:12px;color:var(--muted);margin-top:4px">TOP DONORS</div>';
+  if(!topDonors.length) dhtml+='<div class="empty">No monetary donations yet.</div>';
+  topDonors.forEach((d,i)=>{ dhtml+='<div style="display:flex;justify-content:space-between;padding:5px 0"><span>'+(i+1)+'. '+esc(d.donorName)+'</span><b>'+fmtMoney(d.amount)+'</b></div>'; });
+  dhtml+='</div>';
+  const dg=el('div','grid grid-2');
+  dg.appendChild(card('Donation Summary', dhtml));
+
+  /* transaction history (filtered) */
+  const allTx=[];
+  fDon.filter(d=>d.dtype==='Monetary').forEach(d=>allTx.push({date:d.date,desc:'Donation from '+d.donorName,cat:'Donation',type:'Income',amount:Number(d.amount||0)}));
+  fFin.forEach(f=>allTx.push({date:f.date,desc:f.description,cat:f.category,type:f.type,amount:Number(f.amount||0)}));
+  allTx.sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);
+  let hhtml='<div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th></tr></thead><tbody>';
+  if(!allTx.length) hhtml+='<tr><td colspan="5"><div class="empty">No transactions in this period.</div></td></tr>';
+  allTx.slice(0,50).forEach(x=>{
+    hhtml+='<tr><td>'+fmtDate(x.date)+'</td><td>'+esc(x.desc)+'</td><td>'+esc(x.cat)+'</td>'+
+      '<td><span class="tag '+(x.type==='Income'?'tag-green':'tag-amber')+'">'+x.type+'</span></td>'+
+      '<td style="color:'+(x.type==='Income'?'var(--good)':'var(--bad)')+';font-weight:600">'+(x.type==='Income'?'+':'−')+fmtMoney(x.amount)+'</td></tr>';
+  });
+  hhtml+='</tbody></table></div>';
+  if(allTx.length>50) hhtml+='<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px">Showing 50 of '+allTx.length+' transactions. Use the date filter to narrow down, or download the full report.</div>';
+  dg.appendChild(card('Transaction History', hhtml));
+  wrap.appendChild(dg);
+  return wrap;
+}
+function setFinFilter(key,val){ finFilter[key]=val; navigate('finance'); }
+function clearFinFilters(){ finFilter={from:'',to:''}; navigate('finance'); }
+function finRangeLabel(sep){
+  const f=finFilter.from?fmtDate(finFilter.from):'', t=finFilter.to?fmtDate(finFilter.to):'';
+  if(!f&&!t) return 'All time';
+  if(f&&t) return f+(sep||' – ')+t;
+  return f||t;   /* only one bound set: show that single date */
+}
+
+/* Build last 6 months summary objects from finance + monetary donations */
+function finMonthly(fin,donations){
+  const out=[]; const now=new Date();
+  for(let i=5;i>=0;i--){ const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    const label=d.toLocaleString('en-IN',{month:'short',year:'numeric'});
+    const inc=fin.filter(f=>f.type==='Income'&&(f.date||'').slice(0,7)===key).reduce((s,f)=>s+Number(f.amount||0),0)
+      + donations.filter(x=>x.dtype==='Monetary'&&(x.date||'').slice(0,7)===key).reduce((s,x)=>s+Number(x.amount||0),0);
+    const exp=fin.filter(f=>f.type==='Expense'&&(f.date||'').slice(0,7)===key).reduce((s,f)=>s+Number(f.amount||0),0);
+    if(inc||exp) out.push({key,label,income:inc,expense:exp,net:inc-exp});
+  }
+  return out;
+}
+
+/* ---------- Finance form (income / expense) ---------- */
+const INCOME_CATS=['Grant','Donation','Sponsorship','Programs','Membership Fee','Interest','Other'];
+const EXPENSE_CATS=['Salary','Utilities','Supplies','Travel','Programs','Rent','Equipment','Other'];
+function openFinanceForm(id, forceType){
+  const f=id?DB.find('finance',id):null;
+  const curType = f?f.type : (forceType||'Income');
+  const cats = curType==='Expense'?EXPENSE_CATS:INCOME_CATS;
+  const body='<form onsubmit="saveFinance(event,'+(id?"'"+id+"'":'null')+')" id="finForm">'+
+    '<div class="form-grid">'+
+    '<div class="field"><label>Type *</label><select id="fType" required onchange="syncFinCats()"><option value="Income"'+(curType==='Income'?' selected':'')+'>Income</option><option value="Expense"'+(curType==='Expense'?' selected':'')+'>Expense</option></select></div>'+
+    '<div class="field"><label>'+(curType==='Expense'?'Expense category *':'Income source *')+'</label><select id="fCat" required>'+cats.map(c=>'<option value="'+c+'"'+(f&&f.category===c?' selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
+    '<div class="field full"><label>Description *</label><input class="input" id="fDesc" required value="'+(f?esc(f.description):'')+'" placeholder="'+(curType==='Expense'?'e.g. Monthly office rent':'e.g. CSR grant from Acme Corp')+'"></div>'+
+    '<div class="field"><label>Amount (₹) *</label><input class="input" type="number" min="0" step="0.01" id="fAmt" required value="'+(f?f.amount:'')+'" placeholder="15000"></div>'+
+    '<div class="field"><label>Date *</label><input class="input" type="date" id="fDate" required value="'+(f?f.date:new Date().toISOString().slice(0,10))+'"></div>'+
+    '</div>'+
+    '<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-primary" type="submit">'+(f?'Update':(curType==='Expense'?'Record Expense':'Record Income'))+'</button>'+
+    '<button class="btn btn-ghost" type="button" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button></div>'+
+    '</form>';
+  openModal((f?('Edit '+f.type+' Entry'):(curType==='Expense'?'Record Expense':'Record Income')), body, {sub:'Income & expense ledger — donations auto-synced'});
+}
+function syncFinCats(){
+  const type=document.getElementById('fType').value;
+  const sel=document.getElementById('fCat');
+  const cats = type==='Expense'?EXPENSE_CATS:INCOME_CATS;
+  const prev=sel.value;
+  sel.innerHTML=cats.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  if(cats.indexOf(prev)>=0) sel.value=prev;
+  /* update dynamic labels */
+  const lab=sel.closest('.field').querySelector('label');
+  if(lab) lab.textContent = type==='Expense'?'Expense category *':'Income source *';
+  const descPh=document.getElementById('fDesc'); if(descPh) descPh.placeholder = type==='Expense'?'e.g. Monthly office rent':'e.g. CSR grant from Acme Corp';
+  const submit=document.querySelector('#finForm button[type=submit]'); if(submit) submit.textContent = 'Update Entry';
+}
+function saveFinance(e,id){
+  e.preventDefault();
+  const rec={ type:val('fType'), category:val('fCat'), description:val('fDesc'), amount:Number(val('fAmt')||0), date:val('fDate') };
+  if(id){ DB.update('finance',id,rec); toast('Finance entry updated','ok'); } else { DB.insert('finance',rec); toast(rec.type+' recorded','ok'); }
+  document.querySelector('.modal-overlay.show').remove(); navigate('finance');
+}
+function deleteFinance(id){ if(!confirm('Delete this finance entry?'))return; DB.remove('finance',id); toast('Entry deleted','ok'); navigate('finance'); }
+
+/* ---------- Downloads ---------- */
+function exportFinanceCSV(){
+  const fin=DB.get('finance'); const donations=DB.get('donations');
+  let csv='Date,Type,Category,Description,Amount\n';
+  donations.filter(d=>d.dtype==='Monetary').forEach(d=>{ csv+=d.date+',Income,Donation,'+csvEsc(d.donorName)+','+d.amount+'\n'; });
+  fin.slice().sort((a,b)=>(a.date||'')<(b.date||'')?1:-1).forEach(f=>{ csv+=f.date+','+f.type+','+csvEsc(f.category)+','+csvEsc(f.description)+','+f.amount+'\n'; });
+  downloadFile('ngohub_finance_report.csv', csv, 'text/csv');
+  toast('CSV report exported','ok');
+}
+function exportFinancePDF(){
+  /* open a printable report window — the browser's print dialog lets the user
+     save as PDF. No external library needed, keeps the app dependency-free. */
+  const t=finTotals();
+  const fin=DB.get('finance').slice().sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);
+  const donations=DB.get('donations');
+  const months=finMonthly(fin,donations);
+  const fromD=finFilter.from?new Date(finFilter.from):null;
+  const toD=finFilter.to?new Date(finFilter.to+'T23:59:59'):null;
+  const inRange=d=>{ if(!d)return false; const x=new Date(d); if(fromD&&x<fromD)return false; if(toD&&x>toD)return false; return true; };
+  const tx=[]; donations.filter(d=>d.dtype==='Monetary'&&inRange(d.date)).forEach(d=>tx.push({date:d.date,desc:'Donation from '+d.donorName,cat:'Donation',type:'Income',amount:Number(d.amount||0)}));
+  fin.filter(f=>inRange(f.date)).forEach(f=>tx.push({date:f.date,desc:f.description,cat:f.category,type:f.type,amount:Number(f.amount||0)}));
+  tx.sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);
+  const rangeLabel = finRangeLabel(' to ');
+  const w=window.open('','_blank');
+  const nowStr=new Date().toLocaleString('en-IN');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>NGO Hub — Financial Report</title>'+
+    '<style>body{font-family:Inter,Segoe UI,Arial,sans-serif;color:#0a2540;margin:32px;font-size:13px}'+
+    'h1{font-size:22px;margin:0 0 2px}h2{font-size:14px;margin:24px 0 8px;border-bottom:2px solid #14b8a6;padding-bottom:4px}'+
+    '.sub{color:#64748b;font-size:12px;margin-bottom:18px}table{width:100%;border-collapse:collapse;margin:8px 0}'+
+    'th,td{border:1px solid #e2e8f0;padding:7px 9px;text-align:left}th{background:#f1f5f9;font-size:12px}'+
+    '.inc{color:#16a34a;font-weight:600}.exp{color:#dc2626;font-weight:600}'+
+    '.kpi{display:inline-block;width:30%;margin:0 1% 12px 0;vertical-align:top}'+
+    '.kpi .v{font-size:20px;font-weight:700}.kpi .l{font-size:11px;color:#64748b}'+
+    '.tag{padding:1px 6px;border-radius:8px;font-size:11px}.inc-tag{background:#dcfce7;color:#16a34a}.exp-tag{background:#fef3c7;color:#d97706}'+
+    '@media print{body{margin:12mm}}</style></head><body>'+
+    '<h1>NGO Hub — Financial Report</h1><div class="sub">Period: '+rangeLabel+' · Generated '+nowStr+'</div>'+
+    '<div class="kpi"><div class="l">Total Income</div><div class="v inc">'+fmtMoney(t.income)+'</div></div>'+
+    '<div class="kpi"><div class="l">Total Expenditure</div><div class="v exp">'+fmtMoney(t.expense)+'</div></div>'+
+    '<div class="kpi"><div class="l">Available Balance</div><div class="v" style="color:'+(t.balance>=0?'#16a34a':'#dc2626')+'">'+fmtMoney(t.balance)+'</div></div>'+
+    '<h2>Monthly Summaries</h2><table><tr><th>Month</th><th>Income</th><th>Expenditure</th><th>Net</th></tr>'+
+    (months.length?months.map(m=>'<tr><td>'+esc(m.label)+'</td><td class="inc">+'+fmtMoney(m.income)+'</td><td class="exp">−'+fmtMoney(m.expense)+'</td><td style="font-weight:600;color:'+(m.net>=0?'#16a34a':'#dc2626')+'">'+fmtMoney(m.net)+'</td></tr>').join(''):'<tr><td colspan=4>No data</td></tr>')+
+    '</table>'+
+    '<h2>Transaction History ('+tx.length+')</h2><table><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th></tr>'+
+    (tx.length?tx.map(x=>'<tr><td>'+fmtDate(x.date)+'</td><td>'+esc(x.desc)+'</td><td>'+esc(x.cat)+'</td><td><span class="tag '+(x.type==='Income'?'inc-tag':'exp-tag')+'">'+x.type+'</span></td><td class="'+(x.type==='Income'?'inc':'exp')+'">'+(x.type==='Income'?'+':'−')+fmtMoney(x.amount)+'</td></tr>').join(''):'<tr><td colspan=5>No transactions</td></tr>')+
+    '</table><div class="sub" style="margin-top:18px">— End of report —</div></body></html>');
+  w.document.close();
+  w.focus();
+  setTimeout(function(){ w.print(); }, 400);
+  toast('Opening print dialog — save as PDF','ok');
+}
+
+function renderFinanceCharts(){
+  const t=finTotals();
+  barChart('finBarChart', [{label:'Income',val:t.income,color:'#16a34a'},{label:'Expenses',val:t.expense,color:'#dc2626'}], '₹');
+  const fin=DB.get('finance');
+  const cats={}; fin.filter(f=>f.type==='Expense').forEach(f=>cats[f.category]=(cats[f.category]||0)+Number(f.amount||0));
+  const data=Object.keys(cats).map((k,idx)=>({label:k,val:cats[k],color:['#0a2540','#14b8a6','#f59e0b','#dc2626','#0d9488','#1b4a7a','#16a34a'][idx%7]}));
+  donutChart('finDonutChart', data.length?data:[{label:'No Expenses',val:1,color:'#e2e8f0'}]);
+}
+
+/* ============================================================
+   CHARTS — lightweight canvas (no CDN dependency)
+   ============================================================ */
+function barChart(containerId, data, prefix){
+  const c=document.getElementById(containerId); if(!c)return;
+  c.innerHTML=''; const W=c.clientWidth||320, H=c.clientHeight||220;
+  const svg=makeSvg(W,H);
+  const max=Math.max(1,...data.map(d=>d.val));
+  const pad={l:8,r:8,t:14,b:26};
+  const iw=W-pad.l-pad.r, ih=H-pad.t-pad.b;
+  const bw=iw/data.length;
+  // gridlines
+  for(let g=0;g<=4;g++){ const y=pad.t+ih-(ih*g/4); svg.appendChild(line(pad.l,y,pad.l+iw,y,'#eef2f7',1)); }
+  data.forEach((d,i)=>{
+    const bh=ih*(d.val/max);
+    const x=pad.l+i*bw+bw*0.18, w=bw*0.64, y=pad.t+ih-bh;
+    const r=rect(x,y,w,bh, d.color||'#14b8a6', 6);
+    svg.appendChild(r);
+    // value label
+    svg.appendChild(text(x+w/2, y-5, (prefix||'')+shortNum(d.val), '#0a2540', 11, 'middle', 600));
+    // x label
+    svg.appendChild(text(x+w/2, H-8, d.label, '#64748b', 11, 'middle', 500));
+  });
+  c.appendChild(svg);
+}
+function donutChart(containerId, data){
+  const c=document.getElementById(containerId); if(!c)return;
+  c.innerHTML='';
+  const total=data.reduce((s,d)=>s+d.val,0);
+  const W=c.clientWidth||320, H=c.clientHeight||220;
+  const svg=makeSvg(W,H);
+  const cx=W/2-40, cy=H/2, R=Math.min(W,H)/2-14, r=R*0.62;
+  if(total<=0){
+    svg.appendChild(circle(cx,cy,R,'#eef2f7'));
+    svg.appendChild(circle(cx,cy,r,'#fff'));
+    svg.appendChild(text(cx,cy,'No data','#94a3b8',13,'middle',600));
+    c.appendChild(svg);
+    const leg=el('div','legend'); c.appendChild(leg); return;
+  }
+  let ang=-90;
+  data.forEach(d=>{
+    if(d.val<=0)return;
+    const frac=d.val/total; const a2=ang+frac*360;
+    svg.appendChild(path(arcPath(cx,cy,R,r,ang,a2), d.color));
+    ang=a2;
+  });
+  svg.appendChild(text(cx,cy-4,shortNum(total), '#0a2540', 20, 'middle', 700));
+  svg.appendChild(text(cx,cy+14,'Total', '#64748b', 11, 'middle', 500));
+  c.appendChild(svg);
+  // legend
+  const leg=el('div','legend');
+  data.forEach(d=>{ leg.appendChild(el('div','li','<span class="sw" style="background:'+d.color+'"></span>'+d.label+' ('+shortNum(d.val)+')')); });
+  c.appendChild(leg);
+}
+function makeSvg(W,H){ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H); return svg; }
+function rect(x,y,w,h,fill,rx){ const e=document.createElementNS('http://www.w3.org/2000/svg','rect'); e.setAttribute('x',x); e.setAttribute('y',y); e.setAttribute('width',Math.max(0,w)); e.setAttribute('height',Math.max(0,h)); e.setAttribute('rx',rx||4); e.setAttribute('fill',fill); return e; }
+function circle(cx,cy,r,fill){ const e=document.createElementNS('http://www.w3.org/2000/svg','circle'); e.setAttribute('cx',cx); e.setAttribute('cy',cy); e.setAttribute('r',r); e.setAttribute('fill',fill); return e; }
+function line(x1,y1,x2,y2,stroke,w){ const e=document.createElementNS('http://www.w3.org/2000/svg','line'); e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);e.setAttribute('stroke',stroke);e.setAttribute('stroke-width',w); return e; }
+function text(x,y,t,fill,size,anchor,weight){ const e=document.createElementNS('http://www.w3.org/2000/svg','text'); e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('fill',fill);e.setAttribute('font-size',size);e.setAttribute('font-family','Inter,sans-serif');e.setAttribute('text-anchor',anchor||'start');e.setAttribute('font-weight',weight||400); e.textContent=t; return e; }
+function path(d,fill){ const e=document.createElementNS('http://www.w3.org/2000/svg','path'); e.setAttribute('d',d); e.setAttribute('fill',fill); return e; }
+function arcPath(cx,cy,R,r,a1,a2){
+  const toRad=a=>a*Math.PI/180;
+  const pt=(radius,ang)=>[cx+radius*Math.cos(toRad(ang)),cy+radius*Math.sin(toRad(ang))];
+  const [x1,y1]=pt(R,a1),[x2,y2]=pt(R,a2),[x3,y3]=pt(r,a2),[x4,y4]=pt(r,a1);
+  const large=(a2-a1)>180?1:0;
+  return `M${x1} ${y1} A${R} ${R} 0 ${large} 1 ${x2} ${y2} L${x3} ${y3} A${r} ${r} 0 ${large} 0 ${x4} ${y4} Z`;
+}
+function shortNum(n){ n=Number(n||0); if(n>=10000000) return (n/10000000).toFixed(1)+'Cr'; if(n>=100000) return (n/100000).toFixed(1)+'L'; if(n>=1000) return (n/1000).toFixed(1)+'k'; return n.toString(); }
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+function val(id){ const e=document.getElementById(id); return e?e.value.trim():''; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function fmtDate(d){ if(!d)return'-'; const dt=new Date(d); if(isNaN(dt))return'-'; return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
+function csvEsc(s){ s=String(s==null?'':s); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+function downloadFile(name, content, type){ const blob=new Blob([content],{type:type||'text/plain'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+
+/* ============================================================
+   SAMPLE DATA — so the dashboard isn't empty on first login
+   ============================================================ */
+function seedDemo(){
+  if(DB.get('donations').length && !confirm('Sample data already exists. Add more?')) return;
+  const donors=[['Ananya Sharma','+91 98200 11223','ananya@email.com'],['Rahul Verma','+91 99300 44556','rahul@email.com'],['Priya Nair','+91 90040 77889','priya@email.com'],['Mohammed Khan','+91 98765 33221','mkhan@email.com'],['Sneha Patil','+91 90210 55667','sneha@email.com'],['Arjun Mehta','+91 91100 88990','arjun@email.com']];
+  const today=new Date();
+  donors.forEach((d,i)=>{ const dt=new Date(today.getFullYear(),today.getMonth()-(i%5),Math.max(1,28-i*3)); const mon=i%2===0;
+    DB.insert('donations',{ donorName:d[0],contact:d[1],email:d[2],date:dt.toISOString().slice(0,10),dtype:mon?'Monetary':'Goods',amount:mon?[25000,15000,40000,8000][i%4]:0,itemName:mon?'':'Rice Sacks',quantity:mon?0:[50,30,80][i%3],notes:'' });
+  });
+  [['Rice (25kg sack)','Food',120,20,1100,'Main Store','2027-06-30'],['Blankets','Clothing',80,30,450,'Warehouse B',''],['First Aid Kits','Medical',200,50,300,'Medical Store','2027-03-15'],['Notebooks','Stationery',500,100,25,'Main Store',''],['Water Bottles','Equipment',300,50,60,'Warehouse B',''],['Winter Jackets','Clothing',15,25,800,'Warehouse B','']].forEach(r=>{
+    DB.insert('inventory',{name:r[0],category:r[1],quantity:r[2],reorder:r[3],unitCost:r[4],location:r[5],expiry:r[6],dateReceived:new Date(today.getFullYear(),today.getMonth()-2,12).toISOString().slice(0,10)});
+  });
+  /* ---- Inventory history: received + distributed transactions ---- */
+  const invIds=DB.get('inventory').map(function(x){return x._id});
+  const invNames=DB.get('inventory').map(function(x){return x.name});
+  invNames.forEach(function(nm,idx){
+    DB.insert('inventoryHistory',{itemId:invIds[idx],name:nm,type:'Received',qty:[120,80,200,500,300,15][idx],from:'Initial stock',notes:'Opening balance',date:new Date(today.getFullYear(),today.getMonth()-2,12).toISOString().slice(0,10)});
+  });
+  /* a few distributions */
+  [['Rice (25kg sack)',30,'Shelter camp A','Monthly relief drive'],['First Aid Kits',50,'Medical camp','Sunday health camp'],['Notebooks',100,'Govt school','Education program'],['Water Bottles',40,'Community cleanup','Event supply']].forEach(function(d,idx){
+    var it=DB.get('inventory').find(function(x){return x.name===d[0]});
+    DB.insert('inventoryHistory',{itemId:it?it._id:'',name:d[0],type:'Distributed',qty:d[1],to:d[2],notes:d[3],date:new Date(today.getFullYear(),today.getMonth()-1,Math.max(1,15-idx*3)).toISOString().slice(0,10)});
+  });
+  [['Kavya Reddy','+91 98000 11122','kavya@email.com','Field Worker','First Aid, Teaching',120,'Active','Weekdays'],['Daniel Thomas','+91 99000 22233','daniel@email.com','Coordinator','Logistics, Management',240,'Active','Full-time'],['Fatima Sheikh','+91 97000 33344','fatima@email.com','Medical Volunteer','Nursing, First Aid',180,'On Leave','Weekends'],['Vikram Singh','+91 96000 44455','vikram@email.com','Teacher','Teaching, Mentoring',90,'Active','Mornings'],['Anita Joshi','+91 95000 55566','anita@email.com','Logistics','Driving, Warehouse',60,'Inactive','Flexible']].forEach(v=>{
+    DB.insert('volunteers',{name:v[0],contact:v[1],email:v[2],role:v[3],skills:v[4],hours:Number(v[5]||0),status:v[6],availability:v[7],joined:new Date(today.getFullYear(),today.getMonth()-3,10).toISOString().slice(0,10)});
+  });
+  /* ---- Volunteer tasks ---- */
+  const volIds=DB.get('volunteers').map(v=>v._id);
+  [['Relief kit distribution in Sector 4','Hand out 200 food kits to flood-affected families at the community hall.',volIds[0]||'',new Date(today.getFullYear(),today.getMonth(),28),'In Progress'],
+   ['Medical camp setup','Arrange tents, register patients and assist nurses at the Sunday health camp.',volIds[2]||'',new Date(today.getFullYear(),today.getMonth()+1,5),'Pending'],
+   ['Weekend tutoring session','Teach Maths and Science to 30 children at the learning center.',volIds[3]||'',new Date(today.getFullYear(),today.getMonth(),20),'Completed'],
+   ['Warehouse stock audit','Count and reconcile inventory at Warehouse B before month-end.',volIds[1]||'',new Date(today.getFullYear(),today.getMonth(),15),'Completed'],
+   ['Donor follow-up calls','Call recent donors to thank them and share impact updates.',volIds[0]||'',new Date(today.getFullYear(),today.getMonth(),30),'Pending']].forEach(tk=>{
+    DB.insert('tasks',{title:tk[0],description:tk[1],volunteerId:tk[2],deadline:tk[3].toISOString().slice(0,10),status:tk[4]});
+  });
+  /* ---- Attendance history ---- */
+  const acts=['Sunday food drive','Medical camp','Community cleanup','Education program','Relief distribution'];
+  const statuses=['Present','Present','Late','Present','Absent','Excused'];
+  for(let d=0; d<8; d++){
+    const adate=new Date(today.getFullYear(),today.getMonth(),Math.max(1,today.getDate()-d*3)).toISOString().slice(0,10);
+    volIds.forEach((vid,i)=>{
+      const st=statuses[(d+i)%statuses.length];
+      const hrs= st==='Present'?8 : st==='Late'?6 : 0;
+      DB.insert('attendance',{volunteerId:vid, date:adate, activity:acts[(d+i)%acts.length], status:st, hours:hrs});
+    });
+  }
+
+  [['Grant','Govt relief grant','Income',150000,new Date(today.getFullYear(),today.getMonth()-2,5)],['Salary','Field staff salaries','Expense',65000,new Date(today.getFullYear(),today.getMonth()-1,28)],['Utilities','Office electricity & internet','Expense',8200,new Date(today.getFullYear(),today.getMonth()-1,15)],['Supplies','Medical supplies purchase','Expense',23500,new Date(today.getFullYear(),today.getMonth()-1,20)],['Programs','Education program materials','Expense',18000,new Date(today.getFullYear(),today.getMonth(),2)],['Grant','CSR corporate grant','Income',80000,new Date(today.getFullYear(),today.getMonth(),8)]].forEach(f=>{
+    DB.insert('finance',{category:f[0],description:f[1],type:f[2],amount:f[3],date:f[4].toISOString().slice(0,10)});
+  });
+  toast('Sample data loaded','ok'); navigate('dashboard');
+}
+
+/* ---------- Init ---------- */
+window.addEventListener('DOMContentLoaded', ()=>{
+  buildHeroChart();
+  if(currentUser()) enterApp();
+});
+window.addEventListener('resize', ()=>{ if(!document.getElementById('app').classList.contains('hidden')){ if(currentView) navigate(currentView); } });
+</script>
+</body>
+</html>
